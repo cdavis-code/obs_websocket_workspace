@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.7.0+8
+
+* **Maintenance**
+  * Bumped dependencies (`crypto` to `^3.0.8`, `uuid` to `^4.7.0`)
+  * Bumped dev dependencies (`melos` to `^8.11.0`, `test` to `^1.34.0`)
+
 ## 5.7.0+7
 
 * **Auto-reconnection for web / dart2js clients**

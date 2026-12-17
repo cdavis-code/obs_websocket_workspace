@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.7.0+9
+
+* **Maintenance**
+  * Bumped dependencies (`obs_websocket` to `^5.7.0+8`, `uuid` to `^4.7.0`) and dev dependencies (`test` to `^1.34.0`)
+  * `obs version` now reports `5.7.0+9`
+
 ## 5.7.0+4
 
 * **Documentation**

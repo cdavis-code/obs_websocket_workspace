@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.7.2+3
+
+* **Maintenance**
+  * Bumped dependencies (`obs_websocket` to `^5.7.0+8`) and dev dependencies (`test` to `^1.34.0`)
+
 ## 5.7.2+2
 
 * **Documentation**

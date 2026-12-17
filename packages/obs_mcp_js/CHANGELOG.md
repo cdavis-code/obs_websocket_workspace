@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.7.7] - 2026-12-17
+
+### Fixed
+- Registered `MCPServerWithToolsJs` on the stdio channel so MCP `initialize` requests are answered instead of silently exiting
+- Wrapped server startup in `runZonedGuarded` so unhandled async errors (e.g. OBS not running) no longer crash the Node process and kill the MCP transport
+- Server reports its actual version (`5.7.7`) in `Implementation`
+
+### Changed
+- Requires `obs_websocket` 5.7.0+8
+- Bumped `ws` dependency to `^8.23.3`
+
 ## [5.7.6] - 2026-10-25
 
 ### Changed

@@ -130,7 +130,7 @@ describe('ObsWebSocket facade (node)', () => {
 
   it('connect() forwards autoReconnect options to the Dart runtime', async () => {
     const connect = vi.fn(async () => makeStubHandle());
-    (globalThis as any).ObsWebSocketJs = { connect, version: '5.7.4' };
+    (globalThis as any).ObsWebSocketJs = { connect, version: '5.7.5' };
 
     await ObsWebSocket.connect(
       'ws://localhost:4455',

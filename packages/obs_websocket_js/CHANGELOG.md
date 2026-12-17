@@ -4,6 +4,13 @@ All notable changes to this package will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.7.5] - 2026-12-17
+
+### Changed
+- Requires `obs_websocket` 5.7.0+8
+- Updated dev tooling: `vite` 8.4.4, `ws` 8.23.3, `happy-dom` 21.0.4, `tsup` 9.0.0, `vitest` 5.1.2, `@types/node` 26.6.12, `@types/ws` 8.18.2, `typescript` 6.0.3
+- Reported package version updated to `5.7.5`
+
 ## [5.7.4] - 2026-10-25
 
 ### Added

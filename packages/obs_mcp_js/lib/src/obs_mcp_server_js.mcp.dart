@@ -38,7 +38,7 @@ base class MCPServerWithToolsJs extends MCPServer with ToolsSupport {
         channel,
         implementation: Implementation(
           name: 'obs-mcp-server',
-          version: '5.7.1',
+          version: '5.7.7',
         ),
         instructions:
             'OBS Studio MCP server — control OBS via obs-websocket v5.x. '
