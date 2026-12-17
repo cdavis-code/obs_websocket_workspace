@@ -3,14 +3,14 @@ name: Publish to pub.dev
 # Publishes every obs_* Dart package whose pubspec version matches the pushed
 # tag. Multiple packages may share the same version (protocol version), e.g.
 # a single `v5.7.6` tag publishes obs_websocket, obs_cli and obs_mcp.
+# Packages already published at that version are skipped, so re-running a
+# publish for the same tag is safe.
+#
+# The publish jobs run sequentially (obs_websocket -> obs_cli -> obs_mcp):
+# the reusable publish workflow uploads an artifact named `package-archive`
+# into this workflow run, so concurrent calls would overwrite each other.
+#
 # Uses OIDC authentication — no token secrets required.
-#
-# For workflow_dispatch, you can explicitly specify which package to publish.
-#
-# Prerequisites on pub.dev:
-#   - Enable "Publishing from push events (tags)" at
-#     https://pub.dev/packages/<package-name>/admin
-#   - Tag pattern (if configured) should match `v{{version}}`
 
 on:
   push:
@@ -29,7 +29,7 @@ on:
 
 jobs:
   detect:
-    name: Detect packages from tag
+    name: Detect packages to publish
     runs-on: ubuntu-latest
     outputs:
       obs_websocket: ${{ steps.match.outputs.obs_websocket }}
@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Match tag to packages
+      - name: Match tag and check pub.dev
         id: match
         env:
           INPUT_PACKAGE: ${{ github.event.inputs.package }}
@@ -50,39 +50,37 @@ jobs:
             echo "$PKG=false" >> "$GITHUB_OUTPUT"
           done
 
-          if [ -n "${INPUT_PACKAGE:-}" ]; then
-            # workflow_dispatch with explicit package
-            case "$INPUT_PACKAGE" in
-              obs_websocket|obs_cli|obs_mcp) ;;
-              *) echo "::error::Invalid package: $INPUT_PACKAGE"; exit 1 ;;
-            esac
-            echo "$INPUT_PACKAGE=true" >> "$GITHUB_OUTPUT"
-            echo "Using explicit package: $INPUT_PACKAGE"
-            exit 0
-          fi
-
-          # Tag push — match tag version against each package's pubspec.yaml.
-          # All packages that share the version are selected.
           TAG="${REF_NAME#v}"
-          echo "Tag version: $TAG"
           MATCHED=0
 
           for PKG in $PKGS; do
-            PKG_VER=$(grep '^version: ' "packages/$PKG/pubspec.yaml" | awk '{print $2}')
-            echo "  $PKG: $PKG_VER"
-            if [ "$TAG" = "$PKG_VER" ]; then
-              echo "$PKG=true" >> "$GITHUB_OUTPUT"
-              MATCHED=$((MATCHED + 1))
+            if [ -n "${INPUT_PACKAGE:-}" ]; then
+              case "$INPUT_PACKAGE" in
+                obs_websocket|obs_cli|obs_mcp) ;;
+                *) echo "::error::Invalid package: $INPUT_PACKAGE"; exit 1 ;;
+              esac
+              [ "$INPUT_PACKAGE" = "$PKG" ] || continue
+            else
+              PKG_VER=$(grep '^version: ' "packages/$PKG/pubspec.yaml" | awk '{print $2}')
+              [ "$PKG_VER" = "$TAG" ] || continue
             fi
+            MATCHED=$((MATCHED + 1))
+
+            PKG_VER=$(grep '^version: ' "packages/$PKG/pubspec.yaml" | awk '{print $2}')
+            EXISTS=$(curl -fsSL "https://pub.dev/api/packages/$PKG" | python3 -c 'import json,sys; d=json.load(sys.stdin); print("yes" if any(v["version"]==sys.argv[1] for v in d.get("versions",[])) else "no")' "$PKG_VER")
+            if [ "$EXISTS" = "yes" ]; then
+              echo "$PKG $PKG_VER already published — skipping"
+              continue
+            fi
+            echo "$PKG=true" >> "$GITHUB_OUTPUT"
+            echo "Queued: $PKG $PKG_VER"
           done
 
           if [ "$MATCHED" -eq 0 ]; then
-            echo "::error::No package found with version matching tag $GITHUB_REF_NAME"
+            echo "::error::No package matched tag $GITHUB_REF_NAME"
             echo "Packages checked: $PKGS"
             exit 1
           fi
-
-          echo "Matched $MATCHED package(s) for version $TAG"
 
   publish-obs-websocket:
     name: Publish obs_websocket
@@ -94,7 +92,8 @@ jobs:
     with:
       working-directory: packages/obs_websocket
 
-  # obs_cli depends on obs_websocket, so publish it after obs_websocket.
+  # obs_cli depends on obs_websocket; also run sequentially to avoid the
+  # reusable workflow's `package-archive` artifact colliding between jobs.
   publish-obs-cli:
     name: Publish obs_cli
     needs: [detect, publish-obs-websocket]
@@ -108,14 +107,15 @@ jobs:
     with:
       working-directory: packages/obs_cli
 
-  # obs_mcp depends on obs_websocket, so publish it after obs_websocket.
   publish-obs-mcp:
     name: Publish obs_mcp
-    needs: [detect, publish-obs-websocket]
+    needs: [detect, publish-obs-cli]
     if: >
       always() &&
       needs.detect.outputs.obs_mcp == 'true' &&
-      needs.publish-obs-websocket.result != 'failure'
+      needs.publish-obs-websocket.result != 'failure' &&
+      (needs.publish-obs-cli.result == 'success' ||
+       needs.publish-obs-cli.result == 'skipped')
     permissions:
       id-token: write # Required for OIDC authentication with pub.dev
     uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
