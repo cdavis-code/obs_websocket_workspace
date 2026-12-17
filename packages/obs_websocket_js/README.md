@@ -27,6 +27,13 @@ Built on the battle-tested [`obs_websocket`](https://pub.dev/packages/obs_websoc
   - [API Reference](#api-reference)
     - [Connection Methods](#connection-methods)
     - [Typed Namespaces](#typed-namespaces)
+      - [Scenes (`obs.scenes`)](#scenes-obsscenes)
+      - [Scene Items (`obs.sceneItems`)](#scene-items-obssceneitems)
+      - [Inputs (`obs.inputs`)](#inputs-obsinputs)
+      - [Streaming (`obs.stream`)](#streaming-obsstream)
+      - [Recording (`obs.record`)](#recording-obsrecord)
+      - [General (`obs.general`)](#general-obsgeneral)
+      - [Raw Request Escape Hatch](#raw-request-escape-hatch)
     - [Event System](#event-system)
   - [Builds](#builds)
     - [Automatic WebSocket Selection](#automatic-websocket-selection)
@@ -37,13 +44,16 @@ Built on the battle-tested [`obs_websocket`](https://pub.dev/packages/obs_websoc
   - [Examples](#examples)
     - [Complete Streaming Workflow](#complete-streaming-workflow)
     - [Scene Transition with Animation](#scene-transition-with-animation)
-  - [Caveats & Limitations](#caveats--limitations)
+  - [Caveats \& Limitations](#caveats--limitations)
   - [Building from Source](#building-from-source)
     - [Build Outputs](#build-outputs)
   - [Relation to the Dart Package](#relation-to-the-dart-package)
   - [Related Packages](#related-packages)
   - [Contributing](#contributing)
     - [Publishing to npm](#publishing-to-npm)
+      - [Using the Publish Script (Recommended)](#using-the-publish-script-recommended)
+      - [Manual Publishing](#manual-publishing)
+      - [GitHub Action Trigger](#github-action-trigger)
   - [License](#license)
   - [Resources](#resources)
 
@@ -500,10 +510,10 @@ obs_cli (CLI tool)
 
 | Package Name | Short Description | Link |
 | --- | --- | --- |
-| [**obs_cli**](https://pub.dev/packages/obs_cli) `v5.7.0+9` | Command-line interface for controlling OBS Studio via the obs-websocket protocol | https://pub.dev/packages/obs_cli |
-| [**obs_mcp**](https://pub.dev/packages/obs_mcp) `v5.7.2+3` | MCP server for controlling OBS Studio via the obs-websocket v5.x protocol | https://pub.dev/packages/obs_mcp |
-| [**obs_mcp_js**](https://www.npmjs.com/package/@unngh/obs-mcp) `v5.7.7` | `obs_mcp` compiled to JavaScript for Node.js execution via `npx` | https://www.npmjs.com/package/@unngh/obs-mcp |
-| [**obs_websocket**](https://pub.dev/packages/obs_websocket) `v5.7.0+8` | OBS WebSocket client library written in Dart (v5.x protocol) | https://pub.dev/packages/obs_websocket |
+| [**obs_cli**](https://pub.dev/packages/obs_cli) `v5.7.6` | Command-line interface for controlling OBS Studio via the obs-websocket protocol | https://pub.dev/packages/obs_cli |
+| [**obs_mcp**](https://pub.dev/packages/obs_mcp) `v5.7.6` | MCP server for controlling OBS Studio via the obs-websocket v5.x protocol | https://pub.dev/packages/obs_mcp |
+| [**obs_mcp_js**](https://www.npmjs.com/package/@unngh/obs-mcp) `v5.7.8` | `obs_mcp` compiled to JavaScript for Node.js execution via `npx` | https://www.npmjs.com/package/@unngh/obs-mcp |
+| [**obs_websocket**](https://pub.dev/packages/obs_websocket) `v5.7.6` | OBS WebSocket client library written in Dart (v5.x protocol) | https://pub.dev/packages/obs_websocket |
 
 ## Contributing
 

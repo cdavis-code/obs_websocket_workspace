@@ -11,7 +11,7 @@ InputDeinterlaceFieldOrderResponse _$InputDeinterlaceFieldOrderResponseFromJson(
 ) => InputDeinterlaceFieldOrderResponse(
   deinterlaceFieldOrder: $enumDecode(
     _$ObsDeinterlaceFieldOrderEnumMap,
-    json['deinterlaceFieldOrder'],
+    json['inputDeinterlaceFieldOrder'],
     unknownValue: ObsDeinterlaceFieldOrder.top,
   ),
 );
@@ -19,7 +19,7 @@ InputDeinterlaceFieldOrderResponse _$InputDeinterlaceFieldOrderResponseFromJson(
 Map<String, dynamic> _$InputDeinterlaceFieldOrderResponseToJson(
   InputDeinterlaceFieldOrderResponse instance,
 ) => <String, dynamic>{
-  'deinterlaceFieldOrder':
+  'inputDeinterlaceFieldOrder':
       _$ObsDeinterlaceFieldOrderEnumMap[instance.deinterlaceFieldOrder]!,
 };
 

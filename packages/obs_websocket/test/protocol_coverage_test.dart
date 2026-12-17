@@ -55,9 +55,12 @@ void main() {
   group('RequestStatusCode', () {
     test('includes newly documented codes', () {
       expect(RequestStatusCode.notReady.code, 207);
-      expect(RequestStatusCode.outputDisabled.code, 503);
-      expect(RequestStatusCode.studioModeActive.code, 504);
-      expect(RequestStatusCode.invalidInputKind.code, 608);
+      expect(RequestStatusCode.outputNotPaused.code, 503);
+      expect(RequestStatusCode.outputDisabled.code, 504);
+      expect(RequestStatusCode.studioModeActive.code, 505);
+      expect(RequestStatusCode.invalidInputKind.code, 605);
+      expect(RequestStatusCode.resourceNotConfigurable.code, 606);
+      expect(RequestStatusCode.invalidFilterKind.code, 607);
     });
   });
 }

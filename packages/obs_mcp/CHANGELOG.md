@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.7.6
+
+* **Protocol coverage**
+  * Bumped `obs_websocket` dependency to `^5.7.6`
+  * Added the 4 new OBS WebSocket requests (`inputs_get/set_audio_monitor_enabled`, `scene_items_get/set_blend_method`)
+  * Restored custom helper tools in the hand-maintained custom section (config suite, `record_create_chapter` / `record_split_file`, scene item blend mode / index, scene remove / rename / transition override, `transitions_set_t_bar` alias, UI projectors)
+* **Architecture**
+  * `ObsMcpServer` is now `dart:io`-free via conditional platform helpers so `obs_mcp_js` compiles it directly and generates its tool layer from the generated MCP server
+
 ## 5.7.2+3
 
 * **Maintenance**

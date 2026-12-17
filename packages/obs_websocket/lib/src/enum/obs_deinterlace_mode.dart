@@ -19,8 +19,8 @@ enum ObsDeinterlaceMode {
   linear2x('OBS_DEINTERLACE_MODE_LINEAR_2X'),
   @JsonValue('OBS_DEINTERLACE_MODE_YADIF')
   yadif('OBS_DEINTERLACE_MODE_YADIF'),
-  @JsonValue('OBS_WEBSOCKET_DEINTERLACE_MODE_YADIF_2X')
-  yadif2x('OBS_WEBSOCKET_DEINTERLACE_MODE_YADIF_2X');
+  @JsonValue('OBS_DEINTERLACE_MODE_YADIF_2X')
+  yadif2x('OBS_DEINTERLACE_MODE_YADIF_2X');
 
   const ObsDeinterlaceMode(this.code);
 

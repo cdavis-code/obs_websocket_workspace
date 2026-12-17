@@ -92,12 +92,12 @@ class Transitions {
   /// - Complexity Rating: 3/5
   /// - Latest Supported RPC Version: 1
   /// - Added in v5.0.0
-  Future<Map<String, dynamic>> getSceneTransitionList() async {
+  Future<SceneTransitionListResponse> getSceneTransitionList() async {
     final response = await obsWebSocket.sendRequest(
       Request('GetSceneTransitionList'),
     );
 
-    return response!.responseData!;
+    return SceneTransitionListResponse.fromJson(response!.responseData!);
   }
 
   /// Gets information about the current scene transition.
@@ -105,12 +105,12 @@ class Transitions {
   /// - Complexity Rating: 2/5
   /// - Latest Supported RPC Version: 1
   /// - Added in v5.0.0
-  Future<Map<String, dynamic>> getCurrentSceneTransition() async {
+  Future<CurrentSceneTransitionResponse> getCurrentSceneTransition() async {
     final response = await obsWebSocket.sendRequest(
       Request('GetCurrentSceneTransition'),
     );
 
-    return response!.responseData!;
+    return CurrentSceneTransitionResponse.fromJson(response!.responseData!);
   }
 
   /// Sets the settings of the current scene transition.

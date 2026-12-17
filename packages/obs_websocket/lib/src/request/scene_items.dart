@@ -623,6 +623,8 @@ class SceneItems {
   /// Blend modes: normal, additive, subtract, screen, multiply, lighten,
   /// darken.
   ///
+  /// Deprecated in the protocol: use [getSceneItemBlendMethod] instead.
+  ///
   /// Scenes and Groups
   ///
   /// - Complexity Rating: 3/5
@@ -649,6 +651,8 @@ class SceneItems {
 
   /// Sets the blend mode of a scene item.
   ///
+  /// Deprecated in the protocol: use [setSceneItemBlendMethod] instead.
+  ///
   /// Scenes and Groups
   ///
   /// - Complexity Rating: 3/5
@@ -667,6 +671,58 @@ class SceneItems {
         ..._sceneData(sceneName, sceneUuid, canvasUuid),
         'sceneItemId': sceneItemId,
         'sceneItemBlendMode': sceneItemBlendMode,
+      },
+    ),
+  );
+
+  /// Gets the blend method of a scene item.
+  ///
+  /// Blend methods: `OBS_BLEND_METHOD_DEFAULT`, `OBS_BLEND_METHOD_SRGB_OFF`.
+  ///
+  /// Scenes and Groups
+  ///
+  /// - Complexity Rating: 2/5
+  /// - Latest Supported RPC Version: 1
+  /// - Added in v5.8.0
+  Future<SceneItemBlendMethodResponse> getSceneItemBlendMethod({
+    String? sceneName,
+    String? sceneUuid,
+    String? canvasUuid,
+    required int sceneItemId,
+  }) async {
+    final response = await obsWebSocket.sendRequest(
+      Request(
+        'GetSceneItemBlendMethod',
+        requestData: {
+          ..._sceneData(sceneName, sceneUuid, canvasUuid),
+          'sceneItemId': sceneItemId,
+        },
+      ),
+    );
+
+    return SceneItemBlendMethodResponse.fromJson(response!.responseData!);
+  }
+
+  /// Sets the blend method of a scene item.
+  ///
+  /// Scenes and Groups
+  ///
+  /// - Complexity Rating: 2/5
+  /// - Latest Supported RPC Version: 1
+  /// - Added in v5.8.0
+  Future<void> setSceneItemBlendMethod({
+    String? sceneName,
+    String? sceneUuid,
+    String? canvasUuid,
+    required int sceneItemId,
+    required String sceneItemBlendMethod,
+  }) async => await obsWebSocket.sendRequest(
+    Request(
+      'SetSceneItemBlendMethod',
+      requestData: {
+        ..._sceneData(sceneName, sceneUuid, canvasUuid),
+        'sceneItemId': sceneItemId,
+        'sceneItemBlendMethod': sceneItemBlendMethod,
       },
     ),
   );
@@ -700,6 +756,8 @@ class SceneItems {
   /// Gets the private settings of a scene item.
   ///
   /// Note: This request is mainly used internally by OBS.
+  /// Undocumented protocol request: implemented by obs-websocket since v5.6.0
+  /// but not listed in the generated protocol.md.
   ///
   /// Scenes and Groups
   ///
@@ -728,6 +786,8 @@ class SceneItems {
   /// Sets the private settings of a scene item.
   ///
   /// Note: This request is mainly used internally by OBS.
+  /// Undocumented protocol request: implemented by obs-websocket since v5.6.0
+  /// but not listed in the generated protocol.md.
   ///
   /// Scenes and Groups
   ///

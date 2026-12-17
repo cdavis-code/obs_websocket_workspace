@@ -19,13 +19,14 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:easy_api_annotations/mcp_annotations.dart';
 import 'package:obs_mcp/src/animation_helpers.dart';
 import 'package:obs_websocket/event.dart';
 import 'package:obs_websocket/obs_websocket.dart';
+
+import 'platform_env.dart';
 
 /// Unified MCP facade exposing the OBS WebSocket v5.1.0 protocol as tools.
 ///
@@ -91,7 +92,7 @@ class ObsMcpServer {
   /// no-ops once connected.
   ///
   /// Resolution order for each variable:
-  ///   1. [Platform.environment].
+  ///   1. Host environment variables (see `platform_env.dart`).
   ///   2. Key-value pairs parsed from the first readable dotenv candidate
   ///      in [dotenvPaths] (defaults to `.env`, `bin/.env`, and a `.env`
   ///      sibling of the running script).
@@ -101,7 +102,7 @@ class ObsMcpServer {
     final fileEnv = _loadDotenvCandidates(
       dotenvPaths ?? _defaultDotenvCandidates(),
     );
-    String? lookup(String key) => Platform.environment[key] ?? fileEnv[key];
+    String? lookup(String key) => getPlatformEnv(key) ?? fileEnv[key];
 
     final url = lookup(envUrl);
     if (url == null || url.isEmpty) return;
@@ -119,15 +120,15 @@ class ObsMcpServer {
       _bootstrapError = null; // Clear any previous error on success
     } on ObsAuthenticationException catch (error) {
       _bootstrapError = 'Authentication failed: ${error.message}';
-      stderr.writeln('[obs_mcp] bootstrapFromEnv: $_bootstrapError');
+      writeStderr('[obs_mcp] bootstrapFromEnv: $_bootstrapError');
     } on ObsException catch (error) {
       _bootstrapError = 'Connect failed: ${error.message}';
-      stderr.writeln('[obs_mcp] bootstrapFromEnv: $_bootstrapError');
+      writeStderr('[obs_mcp] bootstrapFromEnv: $_bootstrapError');
     } on Object catch (error) {
       // Surface the failure on stderr so MCP hosts can see it, but don't
       // abort startup — callers can still invoke obs_connect() manually.
       _bootstrapError = 'Connect failed: $error';
-      stderr.writeln('[obs_mcp] bootstrapFromEnv: $_bootstrapError');
+      writeStderr('[obs_mcp] bootstrapFromEnv: $_bootstrapError');
     }
   }
 
@@ -136,11 +137,9 @@ class ObsMcpServer {
   /// running script so launching from any cwd still finds `bin/.env`.
   static List<String> _defaultDotenvCandidates() {
     final candidates = <String>['.env', 'bin/.env'];
-    try {
-      final scriptDir = File.fromUri(Platform.script).parent.path;
+    final scriptDir = scriptDirectory;
+    if (scriptDir != null) {
       candidates.add('$scriptDir/.env');
-    } on Object catch (_) {
-      // Platform.script may not resolve to a file (e.g. under tests).
     }
     return candidates;
   }
@@ -149,9 +148,9 @@ class ObsMcpServer {
   /// contents. Returns an empty map when no file is found.
   static Map<String, String> _loadDotenvCandidates(Iterable<String> paths) {
     for (final path in paths) {
-      final file = File(path);
-      if (file.existsSync()) {
-        return _parseDotenv(file.readAsStringSync());
+      final contents = readTextFile(path);
+      if (contents != null) {
+        return _parseDotenv(contents);
       }
     }
     return const <String, String>{};
@@ -661,6 +660,54 @@ class ObsMcpServer {
     return updated.toJson();
   }
 
+  /// Returns the blend method of a scene item.
+  @Tool(
+    name: 'scene_items_get_blend_method',
+    description:
+        'Return the blend method of a scene item (OBS_BLEND_METHOD_DEFAULT or OBS_BLEND_METHOD_SRGB_OFF).',
+  )
+  Future<Map<String, dynamic>> sceneItemsGetBlendMethod({
+    String? sceneName,
+    String? sceneUuid,
+    String? canvasUuid,
+    required int sceneItemId,
+  }) async {
+    final response = await _obs.sceneItems.getSceneItemBlendMethod(
+      sceneName: sceneName,
+      sceneUuid: sceneUuid,
+      canvasUuid: canvasUuid,
+      sceneItemId: sceneItemId,
+    );
+    return response.toJson();
+  }
+
+  /// Sets the blend method of a scene item.
+  @Tool(
+    name: 'scene_items_set_blend_method',
+    description: 'Set the blend method of a scene item.',
+  )
+  Future<Map<String, dynamic>> sceneItemsSetBlendMethod({
+    String? sceneName,
+    String? sceneUuid,
+    String? canvasUuid,
+    required int sceneItemId,
+    @Parameter(
+      title: 'Blend Method',
+      description: 'OBS_BLEND_METHOD_DEFAULT or OBS_BLEND_METHOD_SRGB_OFF.',
+      example: 'OBS_BLEND_METHOD_DEFAULT',
+    )
+    required String sceneItemBlendMethod,
+  }) async {
+    await _obs.sceneItems.setSceneItemBlendMethod(
+      sceneName: sceneName,
+      sceneUuid: sceneUuid,
+      canvasUuid: canvasUuid,
+      sceneItemId: sceneItemId,
+      sceneItemBlendMethod: sceneItemBlendMethod,
+    );
+    return _ok;
+  }
+
   // ---------------------------------------------------------------------------
   // Inputs
   // ---------------------------------------------------------------------------
@@ -1149,16 +1196,20 @@ class ObsMcpServer {
     name: 'transitions_scene_list',
     description: 'Return the list of all scene transitions configured in OBS.',
   )
-  Future<Map<String, dynamic>> transitionsSceneList() async =>
-      await _obs.transitions.getSceneTransitionList();
+  Future<Map<String, dynamic>> transitionsSceneList() async {
+    final response = await _obs.transitions.getSceneTransitionList();
+    return response.toJson();
+  }
 
   /// Returns information about the current scene transition.
   @Tool(
     name: 'transitions_get_current',
     description: 'Return information about the current scene transition.',
   )
-  Future<Map<String, dynamic>> transitionsGetCurrent() async =>
-      await _obs.transitions.getCurrentSceneTransition();
+  Future<Map<String, dynamic>> transitionsGetCurrent() async {
+    final response = await _obs.transitions.getCurrentSceneTransition();
+    return response.toJson();
+  }
 
   /// Sets the current scene transition.
   @Tool(
@@ -2161,6 +2212,45 @@ class ObsMcpServer {
     };
   }
 
+  /// Returns whether audio monitoring is enabled for an input.
+  @Tool(
+    name: 'inputs_get_audio_monitor_enabled',
+    description: 'Return whether audio monitoring is enabled for an input.',
+  )
+  Future<Map<String, dynamic>> inputsGetAudioMonitorEnabled({
+    String? inputName,
+    String? inputUuid,
+  }) async {
+    final response = await _obs.inputs.getInputAudioMonitorEnabled(
+      inputName: inputName,
+      inputUuid: inputUuid,
+    );
+    return response.toJson();
+  }
+
+  /// Enables or disables audio monitoring for an input.
+  @Tool(
+    name: 'inputs_set_audio_monitor_enabled',
+    description: 'Enable or disable audio monitoring for an input.',
+  )
+  Future<Map<String, dynamic>> inputsSetAudioMonitorEnabled({
+    String? inputName,
+    String? inputUuid,
+    @Parameter(
+      title: 'Monitor Enabled',
+      description: 'Whether audio monitoring should be enabled.',
+      example: true,
+    )
+    required bool monitorEnabled,
+  }) async {
+    await _obs.inputs.setInputAudioMonitorEnabled(
+      inputName: inputName,
+      inputUuid: inputUuid,
+      monitorEnabled: monitorEnabled,
+    );
+    return _ok;
+  }
+
   /// Returns the audio tracks of an input.
   @Tool(
     name: 'inputs_get_audio_tracks',
@@ -2562,6 +2652,402 @@ class ObsMcpServer {
       'easing': easing ?? 'linear',
       'restored': restoreOnComplete == true,
     };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Custom helper tools (hand-maintained — never overwritten by generation)
+  //
+  // easy_api_generator only writes `obs_mcp_server.mcp.dart`. Annotated
+  // methods declared in this source file are picked up on the next
+  // `dart run build_runner build`; `obs_mcp_js` regenerates its tool layer
+  // from the generated server during `npm run build`.
+  // ---------------------------------------------------------------------------
+
+  /// Returns the value of a persistent-data slot.
+  @Tool(
+    name: 'config_get_persistent_data',
+    description: 'Get the value of a data slot from persistent storage.',
+  )
+  Future<Map<String, dynamic>> configGetPersistentData({
+    required String realm,
+    required String slotName,
+  }) => _obs.config.getPersistentData(realm: realm, slotName: slotName);
+
+  /// Sets the value of a persistent-data slot.
+  @Tool(
+    name: 'config_set_persistent_data',
+    description: 'Set the value of a data slot in persistent storage.',
+  )
+  Future<Map<String, dynamic>> configSetPersistentData({
+    required String realm,
+    required String slotName,
+    required dynamic slotValue,
+  }) async {
+    await _obs.config.setPersistentData(
+      realm: realm,
+      slotName: slotName,
+      slotValue: slotValue,
+    );
+    return _ok;
+  }
+
+  /// Returns the list of scene collections.
+  @Tool(
+    name: 'config_scene_collection_list',
+    description: 'Get a list of all scene collections.',
+  )
+  Future<Map<String, dynamic>> configSceneCollectionList() async =>
+      (await _obs.config.getSceneCollectionList()).toJson();
+
+  /// Switches to a scene collection.
+  @Tool(
+    name: 'config_set_current_scene_collection',
+    description: 'Switch to a given scene collection by name.',
+  )
+  Future<Map<String, dynamic>> configSetCurrentSceneCollection(
+    String sceneCollectionName,
+  ) async {
+    await _obs.config.setCurrentSceneCollection(sceneCollectionName);
+    return _ok;
+  }
+
+  /// Creates a new scene collection and switches to it.
+  @Tool(
+    name: 'config_create_scene_collection',
+    description: 'Create a new scene collection and switch to it.',
+  )
+  Future<Map<String, dynamic>> configCreateSceneCollection(
+    String sceneCollectionName,
+  ) async {
+    await _obs.config.createSceneCollection(sceneCollectionName);
+    return _ok;
+  }
+
+  /// Returns the list of profiles.
+  @Tool(name: 'config_profile_list', description: 'Get a list of all profiles.')
+  Future<Map<String, dynamic>> configProfileList() async =>
+      (await _obs.config.getProfileList()).toJson();
+
+  /// Switches to a profile.
+  @Tool(
+    name: 'config_set_current_profile',
+    description: 'Switch to a given profile by name.',
+  )
+  Future<Map<String, dynamic>> configSetCurrentProfile(
+    String profileName,
+  ) async {
+    await _obs.config.setCurrentProfile(profileName);
+    return _ok;
+  }
+
+  /// Creates a new profile and switches to it.
+  @Tool(
+    name: 'config_create_profile',
+    description: 'Create a new profile and switch to it.',
+  )
+  Future<Map<String, dynamic>> configCreateProfile(String profileName) async {
+    await _obs.config.createProfile(profileName);
+    return _ok;
+  }
+
+  /// Removes a profile.
+  @Tool(
+    name: 'config_remove_profile',
+    description: 'Remove a profile from OBS.',
+  )
+  Future<Map<String, dynamic>> configRemoveProfile(String profileName) async {
+    await _obs.config.removeProfile(profileName);
+    return _ok;
+  }
+
+  /// Returns a parameter from the current profile configuration.
+  @Tool(
+    name: 'config_get_profile_parameter',
+    description:
+        'Get a parameter value from the current profile configuration.',
+  )
+  Future<Map<String, dynamic>> configGetProfileParameter({
+    required String parameterCategory,
+    required String parameterName,
+  }) async {
+    final response = await _obs.config.getProfileParameter(
+      parameterCategory: parameterCategory,
+      parameterName: parameterName,
+    );
+    return response.toJson();
+  }
+
+  /// Sets a parameter in the current profile configuration.
+  @Tool(
+    name: 'config_set_profile_parameter',
+    description: 'Set a parameter value in the current profile configuration.',
+  )
+  Future<Map<String, dynamic>> configSetProfileParameter({
+    required String parameterCategory,
+    required String parameterName,
+    required String parameterValue,
+  }) async {
+    await _obs.config.setProfileParameter(
+      parameterCategory: parameterCategory,
+      parameterName: parameterName,
+      parameterValue: parameterValue,
+    );
+    return _ok;
+  }
+
+  /// Sets the current video settings.
+  @Tool(
+    name: 'config_set_video_settings',
+    description:
+        'Set the current video settings (base resolution, output resolution, FPS).',
+  )
+  Future<Map<String, dynamic>> configSetVideoSettings({
+    int? fpsNumerator,
+    int? fpsDenominator,
+    int? baseWidth,
+    int? baseHeight,
+    int? outputWidth,
+    int? outputHeight,
+  }) async {
+    await _obs.config.setVideoSettings(
+      VideoSettings(
+        fpsNumerator: fpsNumerator,
+        fpsDenominator: fpsDenominator,
+        baseWidth: baseWidth,
+        baseHeight: baseHeight,
+        outputWidth: outputWidth,
+        outputHeight: outputHeight,
+      ),
+    );
+    return _ok;
+  }
+
+  /// Sets the stream service settings (stream destination).
+  @Tool(
+    name: 'config_set_stream_service_settings',
+    description: 'Set the stream service settings (stream destination).',
+  )
+  Future<Map<String, dynamic>> configSetStreamServiceSettings({
+    required String streamServiceType,
+    required Map<String, dynamic> streamServiceSettings,
+  }) async {
+    await _obs.config.setStreamServiceSettings(
+      streamServiceType: streamServiceType,
+      streamServiceSettings: streamServiceSettings,
+    );
+    return _ok;
+  }
+
+  /// Sets the recording output directory.
+  @Tool(
+    name: 'config_set_record_directory',
+    description: 'Set the directory that the record output writes files to.',
+  )
+  Future<Map<String, dynamic>> configSetRecordDirectory(
+    String recordDirectory,
+  ) async {
+    await _obs.config.setRecordDirectory(recordDirectory);
+    return _ok;
+  }
+
+  /// Adds a chapter marker to the current recording file.
+  @Tool(
+    name: 'record_create_chapter',
+    description: 'Add a new chapter marker to the current recording file.',
+  )
+  Future<Map<String, dynamic>> recordCreateChapter({
+    String? chapterName,
+  }) async {
+    await _obs.record.createRecordChapter(chapterName: chapterName);
+    return _ok;
+  }
+
+  /// Splits the current recording file into a new file.
+  @Tool(
+    name: 'record_split_file',
+    description: 'Split the current recording file into a new file.',
+  )
+  Future<Map<String, dynamic>> recordSplitFile() async {
+    await _obs.record.splitRecordFile();
+    return _ok;
+  }
+
+  /// Returns the blend mode of a scene item.
+  @Tool(
+    name: 'scene_items_get_blend_mode',
+    description:
+        'Get the blend mode of a scene item (normal, additive, subtract, screen, multiply, lighten, darken).',
+  )
+  Future<Map<String, dynamic>> sceneItemsGetBlendMode({
+    required String sceneName,
+    required int sceneItemId,
+  }) async {
+    final mode = await _obs.sceneItems.getSceneItemBlendMode(
+      sceneName: sceneName,
+      sceneItemId: sceneItemId,
+    );
+    return <String, dynamic>{'sceneItemBlendMode': mode};
+  }
+
+  /// Sets the blend mode of a scene item.
+  @Tool(
+    name: 'scene_items_set_blend_mode',
+    description: 'Set the blend mode of a scene item.',
+  )
+  Future<Map<String, dynamic>> sceneItemsSetBlendMode({
+    required String sceneName,
+    required int sceneItemId,
+    required String sceneItemBlendMode,
+  }) async {
+    await _obs.sceneItems.setSceneItemBlendMode(
+      sceneName: sceneName,
+      sceneItemId: sceneItemId,
+      sceneItemBlendMode: sceneItemBlendMode,
+    );
+    return _ok;
+  }
+
+  /// Returns the index position of a scene item.
+  @Tool(
+    name: 'scene_items_get_index',
+    description: 'Get the index position of a scene item in a scene.',
+  )
+  Future<Map<String, dynamic>> sceneItemsGetIndex({
+    required String sceneName,
+    required int sceneItemId,
+  }) async {
+    final index = await _obs.sceneItems.getSceneItemIndex(
+      sceneName: sceneName,
+      sceneItemId: sceneItemId,
+    );
+    return <String, dynamic>{'sceneItemIndex': index};
+  }
+
+  /// Sets the index position of a scene item.
+  @Tool(
+    name: 'scene_items_set_index',
+    description: 'Set the index position of a scene item in a scene.',
+  )
+  Future<Map<String, dynamic>> sceneItemsSetIndex({
+    required String sceneName,
+    required int sceneItemId,
+    required int sceneItemIndex,
+  }) async {
+    await _obs.sceneItems.setSceneItemIndex(
+      sceneName: sceneName,
+      sceneItemId: sceneItemId,
+      sceneItemIndex: sceneItemIndex,
+    );
+    return _ok;
+  }
+
+  /// Returns the scene transition override for a scene.
+  @Tool(
+    name: 'scenes_get_transition_override',
+    description: 'Get the scene transition override configured for a scene.',
+  )
+  Future<Map<String, dynamic>> scenesGetSceneTransitionOverride(
+    String sceneName,
+  ) async {
+    final response = await _obs.scenes.getSceneSceneTransitionOverride(
+      sceneName,
+    );
+    return response.toJson();
+  }
+
+  /// Sets the scene transition override for a scene.
+  @Tool(
+    name: 'scenes_set_transition_override',
+    description:
+        'Set the scene transition override for a scene (transitionName, transitionDuration).',
+  )
+  Future<Map<String, dynamic>> scenesSetSceneTransitionOverride(
+    String sceneName, {
+    String? transitionName,
+    int? transitionDuration,
+  }) async {
+    await _obs.scenes.setSceneSceneTransitionOverride(
+      sceneName,
+      transitionName: transitionName,
+      transitionDuration: transitionDuration,
+    );
+    return _ok;
+  }
+
+  /// Removes a scene from OBS.
+  @Tool(name: 'scenes_remove', description: 'Remove a scene from OBS.')
+  Future<Map<String, dynamic>> scenesRemove(String sceneName) async {
+    await _obs.scenes.removeScene(sceneName);
+    return _ok;
+  }
+
+  /// Renames a scene.
+  @Tool(
+    name: 'scenes_set_name',
+    description: 'Set the name of a scene (rename).',
+  )
+  Future<Map<String, dynamic>> scenesSetName(
+    String sceneName, {
+    required String newSceneName,
+  }) async {
+    await _obs.scenes.setSceneName(sceneName, newSceneName: newSceneName);
+    return _ok;
+  }
+
+  /// Sets the T-Bar position (0.0-1.0). Requires Studio Mode.
+  ///
+  /// Compatibility alias: exposes `transitions_set_t_bar` alongside the
+  /// existing `transitions_set_tbar` tool.
+  @Tool(
+    name: 'transitions_set_t_bar',
+    description: 'Set the T-Bar position (0.0-1.0). Requires Studio Mode.',
+  )
+  Future<Map<String, dynamic>> transitionsSetTBarCompat({
+    required double position,
+    bool? release,
+  }) async {
+    await _obs.transitions.setTBarPosition(
+      position: position,
+      release: release,
+    );
+    return _ok;
+  }
+
+  /// Opens a projector for a source.
+  @Tool(
+    name: 'ui_open_source_projector',
+    description: 'Open a projector for a source.',
+  )
+  Future<Map<String, dynamic>> uiOpenSourceProjector(
+    String sourceName, {
+    int? monitorIndex,
+    String? projectorGeometry,
+  }) async {
+    await _obs.ui.openSourceProjector(
+      sourceName,
+      monitorIndex: monitorIndex,
+      projectorGeometry: projectorGeometry,
+    );
+    return _ok;
+  }
+
+  /// Opens a projector for a video mix.
+  @Tool(
+    name: 'ui_open_video_mix_projector',
+    description:
+        'Open a projector for a video mix (Preview, Program, Multiview).',
+  )
+  Future<Map<String, dynamic>> uiOpenVideoMixProjector(
+    String videoMixType, {
+    int? monitorIndex,
+    String? projectorGeometry,
+  }) async {
+    await _obs.ui.openVideoMixProjector(
+      videoMixType,
+      monitorIndex: monitorIndex,
+      projectorGeometry: projectorGeometry,
+    );
+    return _ok;
   }
 
   // ---------------------------------------------------------------------------

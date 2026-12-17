@@ -13,6 +13,9 @@ cd "${PKG_DIR}"
 echo "==> Fetching Dart dependencies"
 dart pub get
 
+echo "==> Generating TypeScript API from obs_websocket"
+dart run scripts/gen_apis.dart
+
 mkdir -p build/dart
 
 echo "==> Compiling Dart -> JavaScript (dart2js -O4)"

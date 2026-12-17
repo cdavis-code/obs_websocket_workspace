@@ -85,7 +85,9 @@ describe('ObsWebSocket facade (node)', () => {
     const handle = makeStubHandle();
     const obs = TestableObs.fromHandle(handle);
     await obs.scenes.getSceneList();
-    expect(handle.send).toHaveBeenCalledWith('GetSceneList', undefined);
+    expect(handle.send).toHaveBeenCalledWith('GetSceneList', {
+      canvasUuid: undefined,
+    });
   });
 
   it('inputs.setInputMute(name, true) issues SetInputMute', async () => {
@@ -130,7 +132,7 @@ describe('ObsWebSocket facade (node)', () => {
 
   it('connect() forwards autoReconnect options to the Dart runtime', async () => {
     const connect = vi.fn(async () => makeStubHandle());
-    (globalThis as any).ObsWebSocketJs = { connect, version: '5.7.5' };
+    (globalThis as any).ObsWebSocketJs = { connect, version: '5.7.6' };
 
     await ObsWebSocket.connect(
       'ws://localhost:4455',

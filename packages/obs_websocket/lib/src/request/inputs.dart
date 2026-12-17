@@ -394,7 +394,7 @@ class Inputs {
   ///
   /// - Complexity Rating: 3/5
   /// - Latest Supported RPC Version: 1
-  /// - Added in v5.0.0
+  /// - Added in v5.6.0
   Future<InputDeinterlaceModeResponse> getInputDeinterlaceMode({
     String? inputName,
     String? inputUuid,
@@ -417,7 +417,7 @@ class Inputs {
   ///
   /// - Complexity Rating: 3/5
   /// - Latest Supported RPC Version: 1
-  /// - Added in v5.0.0
+  /// - Added in v5.6.0
   Future<void> setInputDeinterlaceMode({
     String? inputName,
     String? inputUuid,
@@ -433,7 +433,7 @@ class Inputs {
         requestData: {
           'inputName': inputName,
           'inputUuid': inputUuid,
-          'deinterlaceMode': deinterlaceMode.code,
+          'inputDeinterlaceMode': deinterlaceMode.code,
         },
       ),
     );
@@ -443,7 +443,7 @@ class Inputs {
   ///
   /// - Complexity Rating: 3/5
   /// - Latest Supported RPC Version: 1
-  /// - Added in v5.0.0
+  /// - Added in v5.6.0
   Future<InputDeinterlaceFieldOrderResponse> getInputDeinterlaceFieldOrder({
     String? inputName,
     String? inputUuid,
@@ -466,7 +466,7 @@ class Inputs {
   ///
   /// - Complexity Rating: 3/5
   /// - Latest Supported RPC Version: 1
-  /// - Added in v5.0.0
+  /// - Added in v5.6.0
   Future<void> setInputDeinterlaceFieldOrder({
     String? inputName,
     String? inputUuid,
@@ -482,7 +482,7 @@ class Inputs {
         requestData: {
           'inputName': inputName,
           'inputUuid': inputUuid,
-          'deinterlaceFieldOrder': deinterlaceFieldOrder.code,
+          'inputDeinterlaceFieldOrder': deinterlaceFieldOrder.code,
         },
       ),
     );
@@ -614,6 +614,8 @@ class Inputs {
 
   /// Gets the audio monitor type of an input.
   ///
+  /// Deprecated in the protocol: use [getInputAudioMonitorEnabled] instead.
+  ///
   /// - Complexity Rating: 3/5
   /// - Latest Supported RPC Version: 1
   /// - Added in v5.0.0
@@ -637,6 +639,8 @@ class Inputs {
 
   /// Sets the audio monitor type of an input.
   ///
+  /// Deprecated in the protocol: use [setInputAudioMonitorEnabled] instead.
+  ///
   /// - Complexity Rating: 3/5
   /// - Latest Supported RPC Version: 1
   /// - Added in v5.0.0
@@ -656,6 +660,55 @@ class Inputs {
           'inputName': inputName,
           'inputUuid': inputUuid,
           'monitorType': monitorType.code,
+        },
+      ),
+    );
+  }
+
+  /// Gets the audio monitor enabled status of an input.
+  ///
+  /// - Complexity Rating: 1/5
+  /// - Latest Supported RPC Version: 1
+  /// - Added in v5.8.0
+  Future<InputAudioMonitorEnabledResponse> getInputAudioMonitorEnabled({
+    String? inputName,
+    String? inputUuid,
+  }) async {
+    if (inputName == null && inputUuid == null) {
+      throw ArgumentError('inputName or inputUuid must be provided');
+    }
+
+    final response = await obsWebSocket.sendRequest(
+      Request(
+        'GetInputAudioMonitorEnabled',
+        requestData: {'inputName': inputName, 'inputUuid': inputUuid},
+      ),
+    );
+
+    return InputAudioMonitorEnabledResponse.fromJson(response!.responseData!);
+  }
+
+  /// Sets the audio monitor enabled status of an input.
+  ///
+  /// - Complexity Rating: 1/5
+  /// - Latest Supported RPC Version: 1
+  /// - Added in v5.8.0
+  Future<void> setInputAudioMonitorEnabled({
+    String? inputName,
+    String? inputUuid,
+    required bool monitorEnabled,
+  }) async {
+    if (inputName == null && inputUuid == null) {
+      throw ArgumentError('inputName or inputUuid must be provided');
+    }
+
+    await obsWebSocket.sendRequest(
+      Request(
+        'SetInputAudioMonitorEnabled',
+        requestData: {
+          'inputName': inputName,
+          'inputUuid': inputUuid,
+          'monitorEnabled': monitorEnabled,
         },
       ),
     );

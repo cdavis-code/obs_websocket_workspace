@@ -744,6 +744,77 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     }
   }
 
+  FutureOr<CallToolResult> _obsSceneItemsGetBlendMethod(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments?['sceneName'] as String?;
+      final sceneUuid = request.arguments?['sceneUuid'] as String?;
+      final canvasUuid = request.arguments?['canvasUuid'] as String?;
+      final sceneItemId = request.arguments!['sceneItemId'] as int;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .sceneItemsGetBlendMethod(
+            sceneName: sceneName,
+            sceneUuid: sceneUuid,
+            canvasUuid: canvasUuid,
+            sceneItemId: sceneItemId,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scene_items_get_blend_method: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsSceneItemsSetBlendMethod(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments?['sceneName'] as String?;
+      final sceneUuid = request.arguments?['sceneUuid'] as String?;
+      final canvasUuid = request.arguments?['canvasUuid'] as String?;
+      final sceneItemId = request.arguments!['sceneItemId'] as int;
+      final sceneItemBlendMethod =
+          request.arguments!['sceneItemBlendMethod'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .sceneItemsSetBlendMethod(
+            sceneName: sceneName,
+            sceneUuid: sceneUuid,
+            canvasUuid: canvasUuid,
+            sceneItemId: sceneItemId,
+            sceneItemBlendMethod: sceneItemBlendMethod,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scene_items_set_blend_method: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
   FutureOr<CallToolResult> _obsInputsList(CallToolRequest request) async {
     try {
       final inputKind = request.arguments?['inputKind'] as String?;
@@ -3320,6 +3391,72 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     }
   }
 
+  FutureOr<CallToolResult> _obsInputsGetAudioMonitorEnabled(
+    CallToolRequest request,
+  ) async {
+    try {
+      final inputName = request.arguments?['inputName'] as String?;
+      final inputUuid = request.arguments?['inputUuid'] as String?;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .inputsGetAudioMonitorEnabled(
+            inputName: inputName,
+            inputUuid: inputUuid,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln(
+          '[easy_api] obs_inputs_get_audio_monitor_enabled: $e',
+        );
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsInputsSetAudioMonitorEnabled(
+    CallToolRequest request,
+  ) async {
+    try {
+      final inputName = request.arguments?['inputName'] as String?;
+      final inputUuid = request.arguments?['inputUuid'] as String?;
+      final monitorEnabled = request.arguments!['monitorEnabled'] as bool;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .inputsSetAudioMonitorEnabled(
+            inputName: inputName,
+            inputUuid: inputUuid,
+            monitorEnabled: monitorEnabled,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln(
+          '[easy_api] obs_inputs_set_audio_monitor_enabled: $e',
+        );
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
   FutureOr<CallToolResult> _obsInputsGetAudioTracks(
     CallToolRequest request,
   ) async {
@@ -3725,6 +3862,781 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     }
   }
 
+  FutureOr<CallToolResult> _obsConfigGetPersistentData(
+    CallToolRequest request,
+  ) async {
+    try {
+      final realm = request.arguments!['realm'] as String;
+      final slotName = request.arguments!['slotName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configGetPersistentData(realm: realm, slotName: slotName);
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_get_persistent_data: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSetPersistentData(
+    CallToolRequest request,
+  ) async {
+    try {
+      final realm = request.arguments!['realm'] as String;
+      final slotName = request.arguments!['slotName'] as String;
+      final slotValue = request.arguments!['slotValue'] as dynamic;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configSetPersistentData(
+            realm: realm,
+            slotName: slotName,
+            slotValue: slotValue,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_set_persistent_data: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSceneCollectionList(
+    CallToolRequest request,
+  ) async {
+    try {
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configSceneCollectionList();
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_scene_collection_list: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSetCurrentSceneCollection(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneCollectionName =
+          request.arguments!['sceneCollectionName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configSetCurrentSceneCollection(sceneCollectionName);
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln(
+          '[easy_api] obs_config_set_current_scene_collection: $e',
+        );
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigCreateSceneCollection(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneCollectionName =
+          request.arguments!['sceneCollectionName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configCreateSceneCollection(sceneCollectionName);
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_create_scene_collection: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigProfileList(
+    CallToolRequest request,
+  ) async {
+    try {
+      final result = await obs_mcp_server.ObsMcpServer().configProfileList();
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_profile_list: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSetCurrentProfile(
+    CallToolRequest request,
+  ) async {
+    try {
+      final profileName = request.arguments!['profileName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configSetCurrentProfile(profileName);
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_set_current_profile: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigCreateProfile(
+    CallToolRequest request,
+  ) async {
+    try {
+      final profileName = request.arguments!['profileName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer().configCreateProfile(
+        profileName,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_create_profile: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigRemoveProfile(
+    CallToolRequest request,
+  ) async {
+    try {
+      final profileName = request.arguments!['profileName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer().configRemoveProfile(
+        profileName,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_remove_profile: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigGetProfileParameter(
+    CallToolRequest request,
+  ) async {
+    try {
+      final parameterCategory =
+          request.arguments!['parameterCategory'] as String;
+      final parameterName = request.arguments!['parameterName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configGetProfileParameter(
+            parameterCategory: parameterCategory,
+            parameterName: parameterName,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_get_profile_parameter: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSetProfileParameter(
+    CallToolRequest request,
+  ) async {
+    try {
+      final parameterCategory =
+          request.arguments!['parameterCategory'] as String;
+      final parameterName = request.arguments!['parameterName'] as String;
+      final parameterValue = request.arguments!['parameterValue'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configSetProfileParameter(
+            parameterCategory: parameterCategory,
+            parameterName: parameterName,
+            parameterValue: parameterValue,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_set_profile_parameter: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSetVideoSettings(
+    CallToolRequest request,
+  ) async {
+    try {
+      final fpsNumerator = request.arguments?['fpsNumerator'] as int?;
+      final fpsDenominator = request.arguments?['fpsDenominator'] as int?;
+      final baseWidth = request.arguments?['baseWidth'] as int?;
+      final baseHeight = request.arguments?['baseHeight'] as int?;
+      final outputWidth = request.arguments?['outputWidth'] as int?;
+      final outputHeight = request.arguments?['outputHeight'] as int?;
+
+      final result = await obs_mcp_server.ObsMcpServer().configSetVideoSettings(
+        fpsNumerator: fpsNumerator,
+        fpsDenominator: fpsDenominator,
+        baseWidth: baseWidth,
+        baseHeight: baseHeight,
+        outputWidth: outputWidth,
+        outputHeight: outputHeight,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_set_video_settings: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSetStreamServiceSettings(
+    CallToolRequest request,
+  ) async {
+    try {
+      final streamServiceType =
+          request.arguments!['streamServiceType'] as String;
+      final streamServiceSettings =
+          request.arguments!['streamServiceSettings'] as dynamic;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configSetStreamServiceSettings(
+            streamServiceType: streamServiceType,
+            streamServiceSettings: streamServiceSettings,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln(
+          '[easy_api] obs_config_set_stream_service_settings: $e',
+        );
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsConfigSetRecordDirectory(
+    CallToolRequest request,
+  ) async {
+    try {
+      final recordDirectory = request.arguments!['recordDirectory'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .configSetRecordDirectory(recordDirectory);
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_config_set_record_directory: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsRecordCreateChapter(
+    CallToolRequest request,
+  ) async {
+    try {
+      final chapterName = request.arguments?['chapterName'] as String?;
+
+      final result = await obs_mcp_server.ObsMcpServer().recordCreateChapter(
+        chapterName: chapterName,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_record_create_chapter: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsRecordSplitFile(CallToolRequest request) async {
+    try {
+      final result = await obs_mcp_server.ObsMcpServer().recordSplitFile();
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_record_split_file: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsSceneItemsGetBlendMode(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+      final sceneItemId = request.arguments!['sceneItemId'] as int;
+
+      final result = await obs_mcp_server.ObsMcpServer().sceneItemsGetBlendMode(
+        sceneName: sceneName,
+        sceneItemId: sceneItemId,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scene_items_get_blend_mode: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsSceneItemsSetBlendMode(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+      final sceneItemId = request.arguments!['sceneItemId'] as int;
+      final sceneItemBlendMode =
+          request.arguments!['sceneItemBlendMode'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer().sceneItemsSetBlendMode(
+        sceneName: sceneName,
+        sceneItemId: sceneItemId,
+        sceneItemBlendMode: sceneItemBlendMode,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scene_items_set_blend_mode: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsSceneItemsGetIndex(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+      final sceneItemId = request.arguments!['sceneItemId'] as int;
+
+      final result = await obs_mcp_server.ObsMcpServer().sceneItemsGetIndex(
+        sceneName: sceneName,
+        sceneItemId: sceneItemId,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scene_items_get_index: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsSceneItemsSetIndex(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+      final sceneItemId = request.arguments!['sceneItemId'] as int;
+      final sceneItemIndex = request.arguments!['sceneItemIndex'] as int;
+
+      final result = await obs_mcp_server.ObsMcpServer().sceneItemsSetIndex(
+        sceneName: sceneName,
+        sceneItemId: sceneItemId,
+        sceneItemIndex: sceneItemIndex,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scene_items_set_index: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsScenesGetTransitionOverride(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .scenesGetSceneTransitionOverride(sceneName);
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scenes_get_transition_override: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsScenesSetTransitionOverride(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+      final transitionName = request.arguments?['transitionName'] as String?;
+      final transitionDuration =
+          request.arguments?['transitionDuration'] as int?;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .scenesSetSceneTransitionOverride(
+            sceneName,
+            transitionName: transitionName,
+            transitionDuration: transitionDuration,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scenes_set_transition_override: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsScenesRemove(CallToolRequest request) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer().scenesRemove(
+        sceneName,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scenes_remove: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsScenesSetName(CallToolRequest request) async {
+    try {
+      final sceneName = request.arguments!['sceneName'] as String;
+      final newSceneName = request.arguments!['newSceneName'] as String;
+
+      final result = await obs_mcp_server.ObsMcpServer().scenesSetName(
+        sceneName,
+        newSceneName: newSceneName,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_scenes_set_name: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsTransitionsSetTBar(
+    CallToolRequest request,
+  ) async {
+    try {
+      final position = request.arguments!['position'] as double;
+      final release = request.arguments?['release'] as bool?;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .transitionsSetTBarCompat(position: position, release: release);
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_transitions_set_t_bar: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsUiOpenSourceProjector(
+    CallToolRequest request,
+  ) async {
+    try {
+      final sourceName = request.arguments!['sourceName'] as String;
+      final monitorIndex = request.arguments?['monitorIndex'] as int?;
+      final projectorGeometry =
+          request.arguments?['projectorGeometry'] as String?;
+
+      final result = await obs_mcp_server.ObsMcpServer().uiOpenSourceProjector(
+        sourceName,
+        monitorIndex: monitorIndex,
+        projectorGeometry: projectorGeometry,
+      );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_ui_open_source_projector: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
+  FutureOr<CallToolResult> _obsUiOpenVideoMixProjector(
+    CallToolRequest request,
+  ) async {
+    try {
+      final videoMixType = request.arguments!['videoMixType'] as String;
+      final monitorIndex = request.arguments?['monitorIndex'] as int?;
+      final projectorGeometry =
+          request.arguments?['projectorGeometry'] as String?;
+
+      final result = await obs_mcp_server.ObsMcpServer()
+          .uiOpenVideoMixProjector(
+            videoMixType,
+            monitorIndex: monitorIndex,
+            projectorGeometry: projectorGeometry,
+          );
+      return CallToolResult(
+        content: [TextContent(text: _serializeResult(result))],
+      );
+    } catch (e, st) {
+      if (_logErrors) {
+        io.stderr.writeln('[easy_api] obs_ui_open_video_mix_projector: $e');
+        io.stderr.writeln(st);
+        await io.stderr.flush();
+      }
+      return CallToolResult(
+        content: [
+          TextContent(text: 'An error occurred while processing the request.'),
+        ],
+        isError: true,
+      );
+    }
+  }
+
   static const _codeModeToolSpecs = <Map<String, dynamic>>[
     <String, dynamic>{
       'name': 'obs_connect',
@@ -4084,6 +4996,64 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
           'name': 'boundsHeight',
           'type': 'number',
           'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scene_items_get_blend_method',
+      'description':
+          'Return the blend method of a scene item (OBS_BLEND_METHOD_DEFAULT or OBS_BLEND_METHOD_SRGB_OFF).',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'sceneUuid',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'canvasUuid',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemId',
+          'type': 'number',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scene_items_set_blend_method',
+      'description': 'Set the blend method of a scene item.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'sceneUuid',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'canvasUuid',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemId',
+          'type': 'number',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemBlendMethod',
+          'type': 'string',
+          'required': true,
         },
       ],
     },
@@ -5392,6 +6362,43 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
       ],
     },
     <String, dynamic>{
+      'name': 'obs_inputs_get_audio_monitor_enabled',
+      'description': 'Return whether audio monitoring is enabled for an input.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'inputName',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'inputUuid',
+          'type': 'string',
+          'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_inputs_set_audio_monitor_enabled',
+      'description': 'Enable or disable audio monitoring for an input.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'inputName',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'inputUuid',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'monitorEnabled',
+          'type': 'boolean',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
       'name': 'obs_inputs_get_audio_tracks',
       'description': 'Return the audio track bitmask of an input.',
       'parameters': <Map<String, dynamic>>[
@@ -5669,6 +6676,415 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
         <String, dynamic>{
           'name': 'restoreOnComplete',
           'type': 'boolean',
+          'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_get_persistent_data',
+      'description': 'Get the value of a data slot from persistent storage.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{'name': 'realm', 'type': 'string', 'required': true},
+        <String, dynamic>{
+          'name': 'slotName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_set_persistent_data',
+      'description': 'Set the value of a data slot in persistent storage.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{'name': 'realm', 'type': 'string', 'required': true},
+        <String, dynamic>{
+          'name': 'slotName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'slotValue',
+          'type': 'object',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_scene_collection_list',
+      'description': 'Get a list of all scene collections.',
+      'parameters': <Map<String, dynamic>>[],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_set_current_scene_collection',
+      'description': 'Switch to a given scene collection by name.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneCollectionName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_create_scene_collection',
+      'description': 'Create a new scene collection and switch to it.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneCollectionName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_profile_list',
+      'description': 'Get a list of all profiles.',
+      'parameters': <Map<String, dynamic>>[],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_set_current_profile',
+      'description': 'Switch to a given profile by name.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'profileName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_create_profile',
+      'description': 'Create a new profile and switch to it.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'profileName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_remove_profile',
+      'description': 'Remove a profile from OBS.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'profileName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_get_profile_parameter',
+      'description':
+          'Get a parameter value from the current profile configuration.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'parameterCategory',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'parameterName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_set_profile_parameter',
+      'description':
+          'Set a parameter value in the current profile configuration.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'parameterCategory',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'parameterName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'parameterValue',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_set_video_settings',
+      'description':
+          'Set the current video settings (base resolution, output resolution, FPS).',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'fpsNumerator',
+          'type': 'number',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'fpsDenominator',
+          'type': 'number',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'baseWidth',
+          'type': 'number',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'baseHeight',
+          'type': 'number',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'outputWidth',
+          'type': 'number',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'outputHeight',
+          'type': 'number',
+          'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_set_stream_service_settings',
+      'description': 'Set the stream service settings (stream destination).',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'streamServiceType',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'streamServiceSettings',
+          'type': 'object',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_config_set_record_directory',
+      'description':
+          'Set the directory that the record output writes files to.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'recordDirectory',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_record_create_chapter',
+      'description': 'Add a new chapter marker to the current recording file.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'chapterName',
+          'type': 'string',
+          'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_record_split_file',
+      'description': 'Split the current recording file into a new file.',
+      'parameters': <Map<String, dynamic>>[],
+    },
+    <String, dynamic>{
+      'name': 'obs_scene_items_get_blend_mode',
+      'description':
+          'Get the blend mode of a scene item (normal, additive, subtract, screen, multiply, lighten, darken).',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemId',
+          'type': 'number',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scene_items_set_blend_mode',
+      'description': 'Set the blend mode of a scene item.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemId',
+          'type': 'number',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemBlendMode',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scene_items_get_index',
+      'description': 'Get the index position of a scene item in a scene.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemId',
+          'type': 'number',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scene_items_set_index',
+      'description': 'Set the index position of a scene item in a scene.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemId',
+          'type': 'number',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'sceneItemIndex',
+          'type': 'number',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scenes_get_transition_override',
+      'description':
+          'Get the scene transition override configured for a scene.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scenes_set_transition_override',
+      'description':
+          'Set the scene transition override for a scene (transitionName, transitionDuration).',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'transitionName',
+          'type': 'string',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'transitionDuration',
+          'type': 'number',
+          'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scenes_remove',
+      'description': 'Remove a scene from OBS.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_scenes_set_name',
+      'description': 'Set the name of a scene (rename).',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sceneName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'newSceneName',
+          'type': 'string',
+          'required': true,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_transitions_set_t_bar',
+      'description': 'Set the T-Bar position (0.0-1.0). Requires Studio Mode.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'position',
+          'type': 'number',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'release',
+          'type': 'boolean',
+          'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_ui_open_source_projector',
+      'description': 'Open a projector for a source.',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'sourceName',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'monitorIndex',
+          'type': 'number',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'projectorGeometry',
+          'type': 'string',
+          'required': false,
+        },
+      ],
+    },
+    <String, dynamic>{
+      'name': 'obs_ui_open_video_mix_projector',
+      'description':
+          'Open a projector for a video mix (Preview, Program, Multiview).',
+      'parameters': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'name': 'videoMixType',
+          'type': 'string',
+          'required': true,
+        },
+        <String, dynamic>{
+          'name': 'monitorIndex',
+          'type': 'number',
+          'required': false,
+        },
+        <String, dynamic>{
+          'name': 'projectorGeometry',
+          'type': 'string',
           'required': false,
         },
       ],
@@ -6099,6 +7515,12 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
       "async function external_obs_scene_items_set_transform(args) { return call_tool('obs_scene_items_set_transform', args); }",
     );
     sb.writeln(
+      "async function external_obs_scene_items_get_blend_method(args) { return call_tool('obs_scene_items_get_blend_method', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scene_items_set_blend_method(args) { return call_tool('obs_scene_items_set_blend_method', args); }",
+    );
+    sb.writeln(
       "async function external_obs_inputs_list(args) { return call_tool('obs_inputs_list', args); }",
     );
     sb.writeln(
@@ -6387,6 +7809,12 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
       "async function external_obs_inputs_set_audio_monitor_type(args) { return call_tool('obs_inputs_set_audio_monitor_type', args); }",
     );
     sb.writeln(
+      "async function external_obs_inputs_get_audio_monitor_enabled(args) { return call_tool('obs_inputs_get_audio_monitor_enabled', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_inputs_set_audio_monitor_enabled(args) { return call_tool('obs_inputs_set_audio_monitor_enabled', args); }",
+    );
+    sb.writeln(
       "async function external_obs_inputs_get_audio_tracks(args) { return call_tool('obs_inputs_get_audio_tracks', args); }",
     );
     sb.writeln(
@@ -6424,6 +7852,87 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     );
     sb.writeln(
       "async function external_obs_scene_items_animate_transform(args) { return call_tool('obs_scene_items_animate_transform', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_get_persistent_data(args) { return call_tool('obs_config_get_persistent_data', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_set_persistent_data(args) { return call_tool('obs_config_set_persistent_data', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_scene_collection_list(args) { return call_tool('obs_config_scene_collection_list', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_set_current_scene_collection(args) { return call_tool('obs_config_set_current_scene_collection', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_create_scene_collection(args) { return call_tool('obs_config_create_scene_collection', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_profile_list(args) { return call_tool('obs_config_profile_list', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_set_current_profile(args) { return call_tool('obs_config_set_current_profile', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_create_profile(args) { return call_tool('obs_config_create_profile', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_remove_profile(args) { return call_tool('obs_config_remove_profile', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_get_profile_parameter(args) { return call_tool('obs_config_get_profile_parameter', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_set_profile_parameter(args) { return call_tool('obs_config_set_profile_parameter', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_set_video_settings(args) { return call_tool('obs_config_set_video_settings', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_set_stream_service_settings(args) { return call_tool('obs_config_set_stream_service_settings', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_config_set_record_directory(args) { return call_tool('obs_config_set_record_directory', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_record_create_chapter(args) { return call_tool('obs_record_create_chapter', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_record_split_file(args) { return call_tool('obs_record_split_file', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scene_items_get_blend_mode(args) { return call_tool('obs_scene_items_get_blend_mode', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scene_items_set_blend_mode(args) { return call_tool('obs_scene_items_set_blend_mode', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scene_items_get_index(args) { return call_tool('obs_scene_items_get_index', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scene_items_set_index(args) { return call_tool('obs_scene_items_set_index', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scenes_get_transition_override(args) { return call_tool('obs_scenes_get_transition_override', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scenes_set_transition_override(args) { return call_tool('obs_scenes_set_transition_override', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scenes_remove(args) { return call_tool('obs_scenes_remove', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_scenes_set_name(args) { return call_tool('obs_scenes_set_name', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_transitions_set_t_bar(args) { return call_tool('obs_transitions_set_t_bar', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_ui_open_source_projector(args) { return call_tool('obs_ui_open_source_projector', args); }",
+    );
+    sb.writeln(
+      "async function external_obs_ui_open_video_mix_projector(args) { return call_tool('obs_ui_open_video_mix_projector', args); }",
     );
     sb.writeln();
     sb.writeln('// Execute user code');
@@ -6535,6 +8044,12 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
         break;
       case 'obs_scene_items_set_transform':
         result = await _obsSceneItemsSetTransform(request);
+        break;
+      case 'obs_scene_items_get_blend_method':
+        result = await _obsSceneItemsGetBlendMethod(request);
+        break;
+      case 'obs_scene_items_set_blend_method':
+        result = await _obsSceneItemsSetBlendMethod(request);
         break;
       case 'obs_inputs_list':
         result = await _obsInputsList(request);
@@ -6824,6 +8339,12 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
       case 'obs_inputs_set_audio_monitor_type':
         result = await _obsInputsSetAudioMonitorType(request);
         break;
+      case 'obs_inputs_get_audio_monitor_enabled':
+        result = await _obsInputsGetAudioMonitorEnabled(request);
+        break;
+      case 'obs_inputs_set_audio_monitor_enabled':
+        result = await _obsInputsSetAudioMonitorEnabled(request);
+        break;
       case 'obs_inputs_get_audio_tracks':
         result = await _obsInputsGetAudioTracks(request);
         break;
@@ -6862,6 +8383,87 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
         break;
       case 'obs_scene_items_animate_transform':
         result = await _obsSceneItemsAnimateTransform(request);
+        break;
+      case 'obs_config_get_persistent_data':
+        result = await _obsConfigGetPersistentData(request);
+        break;
+      case 'obs_config_set_persistent_data':
+        result = await _obsConfigSetPersistentData(request);
+        break;
+      case 'obs_config_scene_collection_list':
+        result = await _obsConfigSceneCollectionList(request);
+        break;
+      case 'obs_config_set_current_scene_collection':
+        result = await _obsConfigSetCurrentSceneCollection(request);
+        break;
+      case 'obs_config_create_scene_collection':
+        result = await _obsConfigCreateSceneCollection(request);
+        break;
+      case 'obs_config_profile_list':
+        result = await _obsConfigProfileList(request);
+        break;
+      case 'obs_config_set_current_profile':
+        result = await _obsConfigSetCurrentProfile(request);
+        break;
+      case 'obs_config_create_profile':
+        result = await _obsConfigCreateProfile(request);
+        break;
+      case 'obs_config_remove_profile':
+        result = await _obsConfigRemoveProfile(request);
+        break;
+      case 'obs_config_get_profile_parameter':
+        result = await _obsConfigGetProfileParameter(request);
+        break;
+      case 'obs_config_set_profile_parameter':
+        result = await _obsConfigSetProfileParameter(request);
+        break;
+      case 'obs_config_set_video_settings':
+        result = await _obsConfigSetVideoSettings(request);
+        break;
+      case 'obs_config_set_stream_service_settings':
+        result = await _obsConfigSetStreamServiceSettings(request);
+        break;
+      case 'obs_config_set_record_directory':
+        result = await _obsConfigSetRecordDirectory(request);
+        break;
+      case 'obs_record_create_chapter':
+        result = await _obsRecordCreateChapter(request);
+        break;
+      case 'obs_record_split_file':
+        result = await _obsRecordSplitFile(request);
+        break;
+      case 'obs_scene_items_get_blend_mode':
+        result = await _obsSceneItemsGetBlendMode(request);
+        break;
+      case 'obs_scene_items_set_blend_mode':
+        result = await _obsSceneItemsSetBlendMode(request);
+        break;
+      case 'obs_scene_items_get_index':
+        result = await _obsSceneItemsGetIndex(request);
+        break;
+      case 'obs_scene_items_set_index':
+        result = await _obsSceneItemsSetIndex(request);
+        break;
+      case 'obs_scenes_get_transition_override':
+        result = await _obsScenesGetTransitionOverride(request);
+        break;
+      case 'obs_scenes_set_transition_override':
+        result = await _obsScenesSetTransitionOverride(request);
+        break;
+      case 'obs_scenes_remove':
+        result = await _obsScenesRemove(request);
+        break;
+      case 'obs_scenes_set_name':
+        result = await _obsScenesSetName(request);
+        break;
+      case 'obs_transitions_set_t_bar':
+        result = await _obsTransitionsSetTBar(request);
+        break;
+      case 'obs_ui_open_source_projector':
+        result = await _obsUiOpenSourceProjector(request);
+        break;
+      case 'obs_ui_open_video_mix_projector':
+        result = await _obsUiOpenVideoMixProjector(request);
         break;
       default:
         throw StateError('Unknown tool: $toolName');

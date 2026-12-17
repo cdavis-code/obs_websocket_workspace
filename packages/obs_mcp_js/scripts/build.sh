@@ -5,6 +5,10 @@ cd "$(dirname "$0")/.."
 echo "Installing Dart dependencies..."
 dart pub get
 
+echo "Generating tool specs/dispatch from obs_mcp..."
+dart run scripts/gen_mcp_js.dart
+dart format lib/src/tool_specs.g.dart lib/src/tool_dispatch.g.dart >/dev/null
+
 echo "Compiling Dart to JavaScript..."
 dart compile js -O4 -o build/dart/obs_mcp_server.js lib/obs_mcp_js.dart
 

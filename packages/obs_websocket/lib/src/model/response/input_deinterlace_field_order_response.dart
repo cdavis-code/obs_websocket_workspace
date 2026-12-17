@@ -7,7 +7,10 @@ part 'input_deinterlace_field_order_response.g.dart';
 
 @JsonSerializable()
 class InputDeinterlaceFieldOrderResponse {
-  @JsonKey(unknownEnumValue: ObsDeinterlaceFieldOrder.top)
+  @JsonKey(
+    name: 'inputDeinterlaceFieldOrder',
+    unknownEnumValue: ObsDeinterlaceFieldOrder.top,
+  )
   final ObsDeinterlaceFieldOrder deinterlaceFieldOrder;
 
   InputDeinterlaceFieldOrderResponse({required this.deinterlaceFieldOrder});

@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.7.6
+
+* **Maintenance**
+  * Bumped `obs_websocket` dependency to `^5.7.6`
+  * `obs version` now reports `5.7.6`
+
 ## 5.7.0+9
 
 * **Maintenance**

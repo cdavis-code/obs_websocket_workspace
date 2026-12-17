@@ -16,7 +16,8 @@ import 'package:obs_websocket/obs_websocket.dart';
 import 'package:stream_channel/stream_channel.dart';
 
 import 'node_interop.dart';
-import 'obs_mcp_server_js.dart' as obs_mcp_server;
+import 'tool_dispatch.g.dart';
+import 'tool_specs.g.dart';
 
 @JS('globalThis')
 external JSObject get _jsGlobalThis;
@@ -38,7 +39,7 @@ base class MCPServerWithToolsJs extends MCPServer with ToolsSupport {
         channel,
         implementation: Implementation(
           name: 'obs-mcp-server',
-          version: '5.7.7',
+          version: '5.7.8',
         ),
         instructions:
             'OBS Studio MCP server — control OBS via obs-websocket v5.x. '
@@ -105,8 +106,7 @@ base class MCPServerWithToolsJs extends MCPServer with ToolsSupport {
   // Search tool
   // ---------------------------------------------------------------------------
 
-  static List<Map<String, dynamic>> get _codeModeToolSpecs =>
-      obs_mcp_server.ObsMcpServer.toolDefs.map((d) => d.toSpec()).toList();
+  static List<Map<String, dynamic>> get _codeModeToolSpecs => codeModeToolSpecs;
 
   FutureOr<CallToolResult> _search(CallToolRequest request) async {
     try {
@@ -328,28 +328,21 @@ base class MCPServerWithToolsJs extends MCPServer with ToolsSupport {
     String toolName,
     Map<String, dynamic> args,
   ) async {
-    // search is handled internally (not in the tool registry)
-    if (toolName == 'search') {
-      final request = CallToolRequest(name: toolName, arguments: args);
-      final result = await _search(request);
-      final textContent = result.content.whereType<TextContent>().firstOrNull;
-      if (textContent != null) {
-        final text = textContent.text;
-        try {
-          return jsonDecode(text);
-        } catch (_) {
-          return text;
-        }
-      }
-      return result.content.map((c) => c.toString()).join('\n');
-    }
+    final request = CallToolRequest(name: toolName, arguments: args);
+    final result = toolName == 'search'
+        ? await _search(request)
+        : await dispatchGeneratedTool(toolName, request);
 
-    // All other tools dispatch via the registry
-    final toolDef = obs_mcp_server.ObsMcpServer.toolDefs.firstWhere(
-      (d) => d.name == toolName,
-    );
-    // Call the dispatch function with null for server (all methods are static)
-    return toolDef.dispatch(args, obs_mcp_server.ObsMcpServer());
+    final textContent = result.content.whereType<TextContent>().firstOrNull;
+    if (textContent != null) {
+      final text = textContent.text;
+      try {
+        return jsonDecode(text);
+      } catch (_) {
+        return text;
+      }
+    }
+    return result.content.map((c) => c.toString()).join('\n');
   }
 
   // ---------------------------------------------------------------------------

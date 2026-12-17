@@ -10,10 +10,10 @@ library;
 import 'dart:async';
 import 'dart:js_interop';
 
+import 'package:obs_mcp/obs_mcp.dart';
 import 'package:stream_channel/stream_channel.dart';
 
 import 'node_interop.dart';
-import 'obs_mcp_server_js.dart' as obs_mcp_server;
 import 'obs_mcp_server_js.mcp.dart';
 
 /// The live MCP server. Held in a top-level field so it is never collected
@@ -64,7 +64,7 @@ Future<void> startServer() async {
   // while this runs.  Tools that need OBS will report a clear error if the
   // connection hasn't completed yet.
   unawaited(
-    obs_mcp_server.ObsMcpServer.bootstrapFromEnv().catchError((Object e) {
+    ObsMcpServer.bootstrapFromEnv().catchError((Object e) {
       _debugLog('ERROR: OBS bootstrap failed: $e');
     }),
   );

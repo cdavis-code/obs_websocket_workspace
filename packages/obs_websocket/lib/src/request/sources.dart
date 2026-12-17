@@ -119,6 +119,10 @@ class Sources {
   ///
   /// Note: Source UUIDs are supported via [sourceUuid].
   ///
+  /// Undocumented protocol request: implemented by obs-websocket
+  /// (RequestHandler_Sources.cpp) since v5.6.0 but not listed in the generated
+  /// protocol.md.
+  ///
   /// - Complexity Rating: 4/5
   /// - Latest Supported RPC Version: 1
   /// - Added in v5.6.0
@@ -140,6 +144,10 @@ class Sources {
   /// in interacting with global sources (e.g. Global Audio Devices).
   ///
   /// Note: Source UUIDs are supported via [sourceUuid].
+  ///
+  /// Undocumented protocol request: implemented by obs-websocket
+  /// (RequestHandler_Sources.cpp) since v5.6.0 but not listed in the generated
+  /// protocol.md.
   ///
   /// - Complexity Rating: 4/5
   /// - Latest Supported RPC Version: 1

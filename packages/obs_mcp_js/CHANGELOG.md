@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.7.8] - 2026-12-17
+
+### Changed
+- Tool specs and dispatch (`lib/src/tool_specs.g.dart`, `lib/src/tool_dispatch.g.dart`) are now generated from `obs_mcp`'s generated MCP server by `scripts/gen_mcp_js.dart` during `npm run build`; `obs_mcp_js` compiles `ObsMcpServer` directly from the `obs_mcp` package
+- Tool set synced with `obs_mcp` (165 tools), including the 4 new 5.7.6 requests and the restored custom helpers (config suite, `record_create_chapter` / `record_split_file`, scene item blend mode / index, scene remove / rename / transition override, `transitions_set_t_bar` alias, UI projectors)
+- Server reports version `5.7.8` in `Implementation`
+
+### Removed
+- Hand-maintained port files `obs_mcp_server_js.dart`, `tool_registry.dart`, `animation_helpers.dart`
+
 ## [5.7.7] - 2026-12-17
 
 ### Fixed

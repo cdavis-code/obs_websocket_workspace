@@ -54,7 +54,7 @@ In your project add the dependency:
 ```yml
 dependencies:
   ...
-  obs_websocket: ^5.7.0+8
+  obs_websocket: ^5.7.6
 ```
 
 For help getting started with dart, check out these [guides](https://dart.dev/guides).
@@ -207,6 +207,12 @@ For any of the items that have an [x\] from the list below, a high level helper 
   - [x\] [GetSourceActive](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getsourceactive) - Gets the active and show state of a source.
   - [x\] [GetSourceScreenshot](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getsourcescreenshot) - Gets a Base64-encoded screenshot of a source.
   - [x\] [SaveSourceScreenshot](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#savesourcescreenshot) - Saves a screenshot of a source to the filesystem.
+  - [x\] __GetSourcePrivateSettings__ - Gets the private settings of a source. *(Added in v5.6.0)*
+  - [x\] __SetSourcePrivateSettings__ - Sets the private settings of a source. *(Added in v5.6.0)*
+
+  > `GetSourcePrivateSettings` and `SetSourcePrivateSettings` are undocumented
+  > internal requests: they are implemented in obs-websocket
+  > (`RequestHandler_Sources.cpp`) but are not listed in the generated protocol.md.
 - [Scenes Requests](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#scenes-1-requests) - `obsWebSocket.scenes`
   - [x\] [GetSceneList](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getscenelist) - Gets an array of all scenes in OBS.
   - [x\] [GetGroupList](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getgrouplist) - Gets an array of all groups in OBS.
@@ -242,8 +248,10 @@ For any of the items that have an [x\] from the list below, a high level helper 
   - [x\] [SetInputAudioBalance](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setinputaudiobalance) - Sets the audio balance of an input.
   - [x\] [GetInputAudioSyncOffset](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getinputaudiosyncoffset) - Gets the audio sync offset of an input.
   - [x\] [SetInputAudioSyncOffset](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setinputaudiosyncoffset) - Sets the audio sync offset of an input.
-  - [x\] [GetInputAudioMonitorType](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getinputaudiomonitortype) - Gets the audio monitor type of an input.
-  - [x\] [SetInputAudioMonitorType](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setinputaudiomonitortype) - Sets the audio monitor type of an input.
+  - [x\] [GetInputAudioMonitorType](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getinputaudiomonitortype) - Gets the audio monitor type of an input. *(Deprecated, use GetInputAudioMonitorEnabled)*
+  - [x\] [SetInputAudioMonitorType](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setinputaudiomonitortype) - Sets the audio monitor type of an input. *(Deprecated, use SetInputAudioMonitorEnabled)*
+  - [x\] [GetInputAudioMonitorEnabled](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getinputaudiomonitorenabled) - Gets the audio monitor enabled status of an input. *(Added in v5.8.0)*
+  - [x\] [SetInputAudioMonitorEnabled](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setinputaudiomonitorenabled) - Sets the audio monitor enabled status of an input. *(Added in v5.8.0)*
   - [x\] [GetInputAudioTracks](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getinputaudiotracks) - Gets the audio tracks of an input.
   - [x\] [SetInputAudioTracks](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setinputaudiotracks) - Sets the audio tracks of an input.
   - [x\] [GetInputPropertiesListPropertyItems](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getinputpropertieslistpropertyitems) - Gets the items of a list property from an input's properties.
@@ -285,10 +293,16 @@ For any of the items that have an [x\] from the list below, a high level helper 
   - [x\] [SetSceneItemLocked](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setsceneitemlocked) - Sets the lock state of a scene item.
   - [x\] [GetSceneItemIndex](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getsceneitemindex) - Gets the index position of a scene item in a scene.
   - [x\] [SetSceneItemIndex](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setsceneitemindex) - Sets the index position of a scene item in a scene.
-  - [x\] [GetSceneItemBlendMode](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getsceneitemblendmode) - Gets the blend mode of a scene item.
-  - [x\] [SetSceneItemBlendMode](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setsceneitemblendmode) - Sets the blend mode of a scene item.
-  - [x\] [GetSceneItemPrivateSettings](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getsceneitemprivatesettings) - Gets the private settings of a scene item. *(Added in v5.6.0)*
-  - [x\] [SetSceneItemPrivateSettings](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setsceneitemprivatesettings) - Sets the private settings of a scene item. *(Added in v5.6.0)*
+  - [x\] [GetSceneItemBlendMode](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getsceneitemblendmode) - Gets the blend mode of a scene item. *(Deprecated, use GetSceneItemBlendMethod)*
+  - [x\] [SetSceneItemBlendMode](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setsceneitemblendmode) - Sets the blend mode of a scene item. *(Deprecated, use SetSceneItemBlendMethod)*
+  - [x\] [GetSceneItemBlendMethod](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getsceneitemblendmethod) - Gets the blend method of a scene item. *(Added in v5.8.0)*
+  - [x\] [SetSceneItemBlendMethod](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#setsceneitemblendmethod) - Sets the blend method of a scene item. *(Added in v5.8.0)*
+  - [x\] __GetSceneItemPrivateSettings__ - Gets the private settings of a scene item. *(Added in v5.6.0)*
+  - [x\] __SetSceneItemPrivateSettings__ - Sets the private settings of a scene item. *(Added in v5.6.0)*
+
+  > `GetSceneItemPrivateSettings` and `SetSceneItemPrivateSettings` are undocumented
+  > internal requests: they are implemented in obs-websocket
+  > (`RequestHandler_SceneItems.cpp`) but are not listed in the generated protocol.md.
 - [Outputs Requests](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#outputs-1-requests) - `obsWebSocket.outputs`
   - [x\] [GetVirtualCamStatus](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#getvirtualcamstatus) - Gets the status of the virtualcam output.
   - [x\] [ToggleVirtualCam](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md#togglevirtualcam) - Toggles the state of the virtualcam output.
@@ -624,10 +638,10 @@ Available commands:
 
 | Package Name | Short Description | Link |
 | --- | --- | --- |
-| [**obs_cli**](https://pub.dev/packages/obs_cli) `v5.7.0+9` | Command-line interface for controlling OBS Studio via the obs-websocket protocol | https://pub.dev/packages/obs_cli |
-| [**obs_mcp**](https://pub.dev/packages/obs_mcp) `v5.7.2+3` | MCP server for controlling OBS Studio via the obs-websocket v5.x protocol | https://pub.dev/packages/obs_mcp |
-| [**obs_mcp_js**](https://www.npmjs.com/package/@unngh/obs-mcp) `v5.7.7` | `obs_mcp` compiled to JavaScript for Node.js execution via `npx` | https://www.npmjs.com/package/@unngh/obs-mcp |
-| [**obs_websocket_js**](https://www.npmjs.com/package/@unngh/obs-websocket) `v5.7.5` | JavaScript/TypeScript bindings for `obs_websocket`, for browsers and Node.js | https://www.npmjs.com/package/@unngh/obs-websocket |
+| [**obs_cli**](https://pub.dev/packages/obs_cli) `v5.7.6` | Command-line interface for controlling OBS Studio via the obs-websocket protocol | https://pub.dev/packages/obs_cli |
+| [**obs_mcp**](https://pub.dev/packages/obs_mcp) `v5.7.6` | MCP server for controlling OBS Studio via the obs-websocket v5.x protocol | https://pub.dev/packages/obs_mcp |
+| [**obs_mcp_js**](https://www.npmjs.com/package/@unngh/obs-mcp) `v5.7.8` | `obs_mcp` compiled to JavaScript for Node.js execution via `npx` | https://www.npmjs.com/package/@unngh/obs-mcp |
+| [**obs_websocket_js**](https://www.npmjs.com/package/@unngh/obs-websocket) `v5.7.6` | JavaScript/TypeScript bindings for `obs_websocket`, for browsers and Node.js | https://www.npmjs.com/package/@unngh/obs-websocket |
 
 ## Interesting Projects
 

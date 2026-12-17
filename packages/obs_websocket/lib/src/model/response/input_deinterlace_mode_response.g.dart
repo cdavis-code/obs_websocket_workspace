@@ -11,7 +11,7 @@ InputDeinterlaceModeResponse _$InputDeinterlaceModeResponseFromJson(
 ) => InputDeinterlaceModeResponse(
   deinterlaceMode: $enumDecode(
     _$ObsDeinterlaceModeEnumMap,
-    json['deinterlaceMode'],
+    json['inputDeinterlaceMode'],
     unknownValue: ObsDeinterlaceMode.disable,
   ),
 );
@@ -19,7 +19,8 @@ InputDeinterlaceModeResponse _$InputDeinterlaceModeResponseFromJson(
 Map<String, dynamic> _$InputDeinterlaceModeResponseToJson(
   InputDeinterlaceModeResponse instance,
 ) => <String, dynamic>{
-  'deinterlaceMode': _$ObsDeinterlaceModeEnumMap[instance.deinterlaceMode]!,
+  'inputDeinterlaceMode':
+      _$ObsDeinterlaceModeEnumMap[instance.deinterlaceMode]!,
 };
 
 const _$ObsDeinterlaceModeEnumMap = {
@@ -31,5 +32,5 @@ const _$ObsDeinterlaceModeEnumMap = {
   ObsDeinterlaceMode.linear: 'OBS_DEINTERLACE_MODE_LINEAR',
   ObsDeinterlaceMode.linear2x: 'OBS_DEINTERLACE_MODE_LINEAR_2X',
   ObsDeinterlaceMode.yadif: 'OBS_DEINTERLACE_MODE_YADIF',
-  ObsDeinterlaceMode.yadif2x: 'OBS_WEBSOCKET_DEINTERLACE_MODE_YADIF_2X',
+  ObsDeinterlaceMode.yadif2x: 'OBS_DEINTERLACE_MODE_YADIF_2X',
 };

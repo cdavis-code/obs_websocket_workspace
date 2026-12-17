@@ -7,7 +7,10 @@ part 'input_deinterlace_mode_response.g.dart';
 
 @JsonSerializable()
 class InputDeinterlaceModeResponse {
-  @JsonKey(unknownEnumValue: ObsDeinterlaceMode.disable)
+  @JsonKey(
+    name: 'inputDeinterlaceMode',
+    unknownEnumValue: ObsDeinterlaceMode.disable,
+  )
   final ObsDeinterlaceMode deinterlaceMode;
 
   InputDeinterlaceModeResponse({required this.deinterlaceMode});

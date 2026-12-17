@@ -4,6 +4,14 @@ All notable changes to this package will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.7.6] - 2026-12-17
+
+### Changed
+- `src/apis.ts` is now generated from the `obs_websocket` Dart request classes by `scripts/gen_apis.dart` during `npm run build`, so dependency updates + rebuild pick up new or changed requests automatically
+- Added typed API for the 4 obs-websocket 5.7.6-master requests (`get/setInputAudioMonitorEnabled`, `get/setSceneItemBlendMethod`) and corrected the deinterlace request field names
+- Updated `obs_websocket` dependency to `^5.7.6`
+- Reported package version updated to `5.7.6`
+
 ## [5.7.5] - 2026-12-17
 
 ### Changed

@@ -236,10 +236,10 @@ The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) (`@modelc
 
 | Package Name | Short Description | Link |
 | --- | --- | --- |
-| [**obs_cli**](https://pub.dev/packages/obs_cli) `v5.7.0+9` | Command-line interface for controlling OBS Studio via the obs-websocket protocol | https://pub.dev/packages/obs_cli |
-| [**obs_mcp_js**](https://www.npmjs.com/package/@unngh/obs-mcp) `v5.7.7` | `obs_mcp` compiled to JavaScript for Node.js execution via `npx` | https://www.npmjs.com/package/@unngh/obs-mcp |
-| [**obs_websocket**](https://pub.dev/packages/obs_websocket) `v5.7.0+8` | OBS WebSocket client library written in Dart (v5.x protocol) | https://pub.dev/packages/obs_websocket |
-| [**obs_websocket_js**](https://www.npmjs.com/package/@unngh/obs-websocket) `v5.7.5` | JavaScript/TypeScript bindings for `obs_websocket`, for browsers and Node.js | https://www.npmjs.com/package/@unngh/obs-websocket |
+| [**obs_cli**](https://pub.dev/packages/obs_cli) `v5.7.6` | Command-line interface for controlling OBS Studio via the obs-websocket protocol | https://pub.dev/packages/obs_cli |
+| [**obs_mcp_js**](https://www.npmjs.com/package/@unngh/obs-mcp) `v5.7.8` | `obs_mcp` compiled to JavaScript for Node.js execution via `npx` | https://www.npmjs.com/package/@unngh/obs-mcp |
+| [**obs_websocket**](https://pub.dev/packages/obs_websocket) `v5.7.6` | OBS WebSocket client library written in Dart (v5.x protocol) | https://pub.dev/packages/obs_websocket |
+| [**obs_websocket_js**](https://www.npmjs.com/package/@unngh/obs-websocket) `v5.7.6` | JavaScript/TypeScript bindings for `obs_websocket`, for browsers and Node.js | https://www.npmjs.com/package/@unngh/obs-websocket |
 
 ## Contributing
 

@@ -16,10 +16,7 @@ void main() {
         'OBS_DEINTERLACE_MODE_LINEAR_2X',
       );
       expect(ObsDeinterlaceMode.yadif.code, 'OBS_DEINTERLACE_MODE_YADIF');
-      expect(
-        ObsDeinterlaceMode.yadif2x.code,
-        'OBS_WEBSOCKET_DEINTERLACE_MODE_YADIF_2X',
-      );
+      expect(ObsDeinterlaceMode.yadif2x.code, 'OBS_DEINTERLACE_MODE_YADIF_2X');
     });
 
     test('should convert from code string', () {
@@ -85,7 +82,7 @@ void main() {
 
   group('InputDeinterlaceModeResponse', () {
     test('should parse from JSON', () {
-      final json = {'deinterlaceMode': 'OBS_DEINTERLACE_MODE_BLEND'};
+      final json = {'inputDeinterlaceMode': 'OBS_DEINTERLACE_MODE_BLEND'};
 
       final response = InputDeinterlaceModeResponse.fromJson(json);
 
@@ -99,7 +96,7 @@ void main() {
 
       final json = response.toJson();
 
-      expect(json['deinterlaceMode'], 'OBS_DEINTERLACE_MODE_LINEAR');
+      expect(json['inputDeinterlaceMode'], 'OBS_DEINTERLACE_MODE_LINEAR');
     });
 
     test('should handle round-trip serialization', () {
@@ -132,7 +129,7 @@ void main() {
   group('InputDeinterlaceFieldOrderResponse', () {
     test('should parse from JSON', () {
       final json = {
-        'deinterlaceFieldOrder': 'OBS_DEINTERLACE_FIELD_ORDER_BOTTOM',
+        'inputDeinterlaceFieldOrder': 'OBS_DEINTERLACE_FIELD_ORDER_BOTTOM',
       };
 
       final response = InputDeinterlaceFieldOrderResponse.fromJson(json);
@@ -147,7 +144,10 @@ void main() {
 
       final json = response.toJson();
 
-      expect(json['deinterlaceFieldOrder'], 'OBS_DEINTERLACE_FIELD_ORDER_TOP');
+      expect(
+        json['inputDeinterlaceFieldOrder'],
+        'OBS_DEINTERLACE_FIELD_ORDER_TOP',
+      );
     });
 
     test('should handle round-trip serialization', () {

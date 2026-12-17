@@ -13,6 +13,26 @@ enum WebSocketOpCode {
   const WebSocketOpCode(this.code);
 }
 
+/// Close codes the OBS WebSocket server sends when it closes the connection.
+enum WebSocketCloseCode {
+  dontClose(0),
+  unknownReason(4000),
+  messageDecodeError(4002),
+  missingDataField(4003),
+  invalidDataFieldType(4004),
+  invalidDataFieldValue(4005),
+  unknownOpCode(4006),
+  notIdentified(4007),
+  alreadyIdentified(4008),
+  authenticationFailed(4009),
+  unsupportedRpcVersion(4010),
+  sessionInvalidated(4011),
+  unsupportedFeature(4012);
+
+  final int code;
+  const WebSocketCloseCode(this.code);
+}
+
 enum RequestStatusCode {
   unknown(0),
   noError(10),
@@ -32,18 +52,18 @@ enum RequestStatusCode {
   outputRunning(500),
   outputNotRunning(501),
   outputPaused(502),
-  outputDisabled(503),
-  studioModeActive(504),
-  outputNotPaused(505),
+  outputNotPaused(503),
+  outputDisabled(504),
+  studioModeActive(505),
   studioModeNotActive(506),
   resourceNotFound(600),
   resourceAlreadyExists(601),
   invalidResourceType(602),
   notEnoughResources(603),
   invalidResourceState(604),
+  invalidInputKind(605),
   resourceNotConfigurable(606),
   invalidFilterKind(607),
-  invalidInputKind(608),
   resourceCreationFailed(700),
   resourceActionFailed(701),
   requestProcessingFailed(702),

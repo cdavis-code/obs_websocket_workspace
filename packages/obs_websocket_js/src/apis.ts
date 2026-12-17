@@ -1,7 +1,6 @@
-/**
- * Typed sub-API classes covering 100% of OBS WebSocket v5.7.0 requests.
- * Each class mirrors the Dart `request.*` classes.
- */
+// GENERATED FILE - DO NOT EDIT.
+// Produced by scripts/gen_apis.dart from the obs_websocket Dart
+// request classes (lib/src/request/*.dart).
 
 import type { ObsJsHandle, RequestResponse } from './types.js';
 
@@ -20,79 +19,59 @@ abstract class BaseApi {
   }
 }
 
-// ── Canvases ──────────────────────────────────────────────────────────────
+// ── Canvas ──────────────────────────────────────────────────────────────────
 
 export class CanvasesApi extends BaseApi {
-  async getCanvasList(): Promise<{ canvases: any[] }> {
+  async getCanvasList(): Promise<Record<string, any>> {
     return this.call('GetCanvasList');
   }
+
 }
 
-// ── Config ────────────────────────────────────────────────────────────────
+// ── Config ──────────────────────────────────────────────────────────────────
 
 export class ConfigApi extends BaseApi {
-  async getPersistentData(realm: string, slotName: string): Promise<any> {
-    const res = await this.call('GetPersistentData', { realm, slotName });
-    return res.slotValue;
+  async getPersistentData(realm: string, slotName: string): Promise<Record<string, any>> {
+    return this.call('GetPersistentData', { realm, slotName });
   }
 
-  async setPersistentData(
-    realm: string,
-    slotName: string,
-    slotValue: any,
-  ): Promise<void> {
+  async setPersistentData(realm: string, slotName: string, slotValue: any): Promise<void> {
     await this.call('SetPersistentData', { realm, slotName, slotValue });
   }
 
-  async getSceneCollectionList(): Promise<{
-    currentSceneCollectionName: string;
-    sceneCollections: string[];
-  }> {
+  async getSceneCollectionList(): Promise<Record<string, any>> {
     return this.call('GetSceneCollectionList');
   }
 
-  async setCurrentSceneCollection(name: string): Promise<void> {
-    await this.call('SetCurrentSceneCollection', { sceneCollectionName: name });
+  async setCurrentSceneCollection(sceneCollectionName: string): Promise<void> {
+    await this.call('SetCurrentSceneCollection', { sceneCollectionName });
   }
 
-  async createSceneCollection(name: string): Promise<void> {
-    await this.call('CreateSceneCollection', { sceneCollectionName: name });
+  async createSceneCollection(sceneCollectionName: string): Promise<void> {
+    await this.call('CreateSceneCollection', { sceneCollectionName });
   }
 
-  async getProfileList(): Promise<{
-    currentProfileName: string;
-    profiles: string[];
-  }> {
+  async getProfileList(): Promise<Record<string, any>> {
     return this.call('GetProfileList');
   }
 
-  async setCurrentProfile(name: string): Promise<void> {
-    await this.call('SetCurrentProfile', { profileName: name });
+  async setCurrentProfile(profileName: string): Promise<void> {
+    await this.call('SetCurrentProfile', { profileName });
   }
 
-  async createProfile(name: string): Promise<void> {
-    await this.call('CreateProfile', { profileName: name });
+  async createProfile(profileName: string): Promise<void> {
+    await this.call('CreateProfile', { profileName });
   }
 
-  async removeProfile(name: string): Promise<void> {
-    await this.call('RemoveProfile', { profileName: name });
+  async removeProfile(profileName: string): Promise<void> {
+    await this.call('RemoveProfile', { profileName });
   }
 
-  async getProfileParameter(
-    parameterCategory: string,
-    parameterName: string,
-  ): Promise<{ parameterValue: string; fieldIsEditable?: boolean }> {
-    return this.call('GetProfileParameter', {
-      parameterCategory,
-      parameterName,
-    });
+  async getProfileParameter(parameterCategory: string, parameterName: string): Promise<Record<string, any>> {
+    return this.call('GetProfileParameter', { parameterCategory, parameterName });
   }
 
-  async setProfileParameter(
-    parameterCategory: string,
-    parameterName: string,
-    parameterValue: string,
-  ): Promise<void> {
+  async setProfileParameter(parameterCategory: string, parameterName: string, parameterValue: string): Promise<void> {
     await this.call('SetProfileParameter', {
       parameterCategory,
       parameterName,
@@ -100,157 +79,142 @@ export class ConfigApi extends BaseApi {
     });
   }
 
-  async getVideoSettings(): Promise<{
-    baseWidth: number;
-    baseHeight: number;
-    outputWidth: number;
-    outputHeight: number;
-    fpsNumerator: number;
-    fpsDenominator: number;
-  }> {
+  async getVideoSettings(): Promise<Record<string, any>> {
     return this.call('GetVideoSettings');
   }
 
-  async setVideoSettings(settings: {
-    baseWidth?: number;
-    baseHeight?: number;
-    outputWidth?: number;
-    outputHeight?: number;
-    fpsNumerator?: number;
-    fpsDenominator?: number;
-  }): Promise<void> {
-    await this.call('SetVideoSettings', settings);
+  async setVideoSettings(videoSettings: Record<string, any>): Promise<void> {
+    await this.call('SetVideoSettings', videoSettings);
   }
 
-  async getStreamServiceSettings(): Promise<{
-    streamServiceType: string;
-    streamServiceSettings: Record<string, any>;
-  }> {
+  async getStreamServiceSettings(): Promise<Record<string, any>> {
     return this.call('GetStreamServiceSettings');
   }
 
-  async setStreamServiceSettings(type: string, settings: Record<string, any>): Promise<void> {
+  async setStreamServiceSettings(streamServiceType: string, streamServiceSettings: Record<string, any>): Promise<void> {
     await this.call('SetStreamServiceSettings', {
-      streamServiceType: type,
-      streamServiceSettings: settings,
+      streamServiceType,
+      streamServiceSettings,
     });
   }
 
-  async getRecordDirectory(): Promise<{ recordDirectory: string }> {
+  async getRecordDirectory(): Promise<Record<string, any>> {
     return this.call('GetRecordDirectory');
   }
 
-  async setRecordDirectory(directory: string): Promise<void> {
-    await this.call('SetRecordDirectory', { recordDirectory: directory });
+  async setRecordDirectory(recordDirectory: string): Promise<void> {
+    await this.call('SetRecordDirectory', { recordDirectory });
   }
+
 }
 
-// ── Filters ───────────────────────────────────────────────────────────────
+// ── Filters ─────────────────────────────────────────────────────────────────
 
 export class FiltersApi extends BaseApi {
-  async getSourceFilterList(sourceName: string): Promise<{ filters: any[] }> {
-    return this.call('GetSourceFilterList', { sourceName });
+  async removeSourceFilter(filterName: string, sourceName?: string, sourceUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('RemoveSourceFilter', {
+      sourceName,
+      sourceUuid,
+      canvasUuid,
+      filterName,
+    });
   }
 
-  async getSourceFilter(
-    sourceName: string,
-    filterName: string,
-  ): Promise<{ filterEnabled: boolean; filterIndex: number; filterKind: string; filterSettings: Record<string, any> }> {
-    return this.call('GetSourceFilter', { sourceName, filterName });
+  async setSourceFilterName(filterName: string, newFilterName: string, sourceName?: string, sourceUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSourceFilterName', {
+      sourceName,
+      sourceUuid,
+      canvasUuid,
+      filterName,
+      newFilterName,
+    });
   }
 
-  async getSourceFilterKindList(): Promise<{ sourceFilterKinds: string[] }> {
+  async setSourceFilterIndex(filterName: string, filterIndex: number, sourceName?: string, sourceUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSourceFilterIndex', {
+      sourceName,
+      sourceUuid,
+      canvasUuid,
+      filterName,
+      filterIndex,
+    });
+  }
+
+  async setSourceFilterEnabled(filterName: string, filterEnabled: boolean, sourceName?: string, sourceUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSourceFilterEnabled', {
+      sourceName,
+      sourceUuid,
+      canvasUuid,
+      filterName,
+      filterEnabled,
+    });
+  }
+
+  async getSourceFilterKindList(): Promise<Record<string, any>> {
     return this.call('GetSourceFilterKindList');
   }
 
-  async getSourceFilterDefaultSettings(filterKind: string): Promise<{ defaultFilterSettings: Record<string, any> }> {
+  async getSourceFilterList(sourceName: string, sourceUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSourceFilterList', { sourceName, sourceUuid, canvasUuid });
+  }
+
+  async getSourceFilterDefaultSettings(filterKind: string): Promise<Record<string, any>> {
     return this.call('GetSourceFilterDefaultSettings', { filterKind });
   }
 
-  async createSourceFilter(params: {
-    sourceName: string;
-    filterName: string;
-    filterKind: string;
-    filterSettings?: Record<string, any>;
-  }): Promise<void> {
-    await this.call('CreateSourceFilter', params);
+  async createSourceFilter(filterName: string, filterKind: string, sourceName?: string, sourceUuid?: string, canvasUuid?: string, filterSettings?: Record<string, any>): Promise<void> {
+    await this.call('CreateSourceFilter', {
+      sourceName,
+      sourceUuid,
+      canvasUuid,
+      filterName,
+      filterKind,
+      filterSettings,
+    });
   }
 
-  async removeSourceFilter(sourceName: string, filterName: string): Promise<void> {
-    await this.call('RemoveSourceFilter', { sourceName, filterName });
+  async getSourceFilter(filterName: string, sourceName?: string, sourceUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSourceFilter', {
+      sourceName,
+      sourceUuid,
+      canvasUuid,
+      filterName,
+    });
   }
 
-  async setSourceFilterName(
-    sourceName: string,
-    filterName: string,
-    newFilterName: string,
-  ): Promise<void> {
-    await this.call('SetSourceFilterName', { sourceName, filterName, newFilterName });
-  }
-
-  async setSourceFilterIndex(
-    sourceName: string,
-    filterName: string,
-    filterIndex: number,
-  ): Promise<void> {
-    await this.call('SetSourceFilterIndex', { sourceName, filterName, filterIndex });
-  }
-
-  async setSourceFilterEnabled(
-    sourceName: string,
-    filterName: string,
-    filterEnabled: boolean,
-  ): Promise<void> {
-    await this.call('SetSourceFilterEnabled', { sourceName, filterName, filterEnabled });
-  }
-
-  async setSourceFilterSettings(
-    sourceName: string,
-    filterName: string,
-    filterSettings: Record<string, any>,
-    overlay?: boolean,
-  ): Promise<void> {
+  async setSourceFilterSettings(filterName: string, filterSettings: Record<string, any>, sourceName?: string, sourceUuid?: string, canvasUuid?: string, overlay?: boolean): Promise<void> {
     await this.call('SetSourceFilterSettings', {
       sourceName,
+      sourceUuid,
+      canvasUuid,
       filterName,
       filterSettings,
       overlay,
     });
   }
+
 }
 
-// ── General ───────────────────────────────────────────────────────────────
+// ── General ─────────────────────────────────────────────────────────────────
 
 export class GeneralApi extends BaseApi {
-  async getVersion(): Promise<{
-    obsVersion: string;
-    obsWebSocketVersion: string;
-    rpcVersion: number;
-    availableRequests: string[];
-    supportedImageFormats: string[];
-    platform: string;
-    platformDescription: string;
-  }> {
+  async getVersion(): Promise<Record<string, any>> {
     return this.call('GetVersion');
   }
 
-  async getStats(): Promise<Record<string, number>> {
+  async getStats(): Promise<Record<string, any>> {
     return this.call('GetStats');
   }
 
-  async broadcastCustomEvent(eventData: Record<string, any>): Promise<void> {
-    await this.call('BroadcastCustomEvent', { eventData });
+  async broadcastCustomEvent(arg: Record<string, any>): Promise<void> {
+    await this.call('BroadcastCustomEvent', arg);
   }
 
-  async callVendorRequest(params: {
-    vendorName: string;
-    requestType: string;
-    requestData?: Record<string, any>;
-  }): Promise<{ vendorName: string; requestType: string; responseData: Record<string, any> }> {
-    return this.call('CallVendorRequest', params);
+  async callVendorRequest(vendorName: string, requestType: string, requestData?: Record<string, any>): Promise<Record<string, any>> {
+    return this.call('CallVendorRequest', { vendorName, requestType, requestData });
   }
 
-  async getHotkeyList(): Promise<{ hotkeys: string[] }> {
+  async getHotkeyList(): Promise<Record<string, any>> {
     return this.call('GetHotkeyList');
   }
 
@@ -258,241 +222,223 @@ export class GeneralApi extends BaseApi {
     await this.call('TriggerHotkeyByName', { hotkeyName });
   }
 
-  async triggerHotkeyByKeySequence(params: {
-    keyId?: string;
-    keyModifiers?: Record<string, boolean>;
-  }): Promise<void> {
-    await this.call('TriggerHotkeyByKeySequence', params);
+  async triggerHotkeyByKeySequence(keyId?: string, keyModifiers?: Record<string, any>): Promise<void> {
+    await this.call('TriggerHotkeyByKeySequence', { keyId, keyModifiers });
   }
 
-  async sleep(params?: { sleepMillis?: number; sleepFrames?: number }): Promise<void> {
-    await this.call('Sleep', params);
+  async sleep(sleepMillis?: number, sleepFrames?: number): Promise<void> {
+    await this.call('Sleep', { sleepMillis, sleepFrames });
   }
+
 }
 
-// ── Inputs ────────────────────────────────────────────────────────────────
+// ── Inputs ──────────────────────────────────────────────────────────────────
 
 export class InputsApi extends BaseApi {
-  async getInputList(inputKind?: string): Promise<{ inputs: { inputName: string; inputKind: string; unversionedInputKind: string }[] }> {
-    return this.call('GetInputList', inputKind ? { inputKind } : undefined);
+  async getInputList(inputKind: string): Promise<Record<string, any>> {
+    return this.call('GetInputList', { inputKind });
   }
 
-  async getInputKindList(unversioned = false): Promise<{ inputKinds: string[] }> {
+  async getInputKindList(unversioned: boolean = false): Promise<Record<string, any>> {
     return this.call('GetInputKindList', { unversioned });
   }
 
-  async getSpecialInputs(): Promise<{
-    desktopAudioDevice1?: string;
-    desktopAudioDevice2?: string;
-    aux1AudioDevice?: string;
-    aux2AudioDevice?: string;
-    monitorAudioDevice?: string;
-  }> {
+  async getSpecialInputs(): Promise<Record<string, any>> {
     return this.call('GetSpecialInputs');
   }
 
-  async createInput(params: {
-    sceneName?: string;
-    sceneUuid?: string;
-    inputName: string;
-    inputKind: string;
-    inputSettings?: Record<string, any>;
-    sceneItemEnabled?: boolean;
-  }): Promise<{ sceneItemId: number }> {
-    return this.call('CreateInput', params);
+  async createInput(inputName: string, inputKind: string, sceneName?: string, sceneUuid?: string, canvasUuid?: string, inputSettings?: Record<string, any>, sceneItemEnabled?: boolean): Promise<Record<string, any>> {
+    return this.call('CreateInput', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      inputName,
+      inputKind,
+      inputSettings,
+      sceneItemEnabled,
+    });
   }
 
   async removeInput(inputName?: string, inputUuid?: string): Promise<void> {
     await this.call('RemoveInput', { inputName, inputUuid });
   }
 
-  async setInputName(
-    inputName: string | undefined,
-    newInputName: string,
-    inputUuid?: string,
-  ): Promise<void> {
+  async setInputName(newInputName: string, inputName?: string, inputUuid?: string): Promise<void> {
     await this.call('SetInputName', { inputName, inputUuid, newInputName });
   }
 
-  async getInputDefaultSettings(inputKind: string): Promise<{ defaultInputSettings: Record<string, any> }> {
+  async getInputDefaultSettings(inputKind: string): Promise<Record<string, any>> {
     return this.call('GetInputDefaultSettings', { inputKind });
   }
 
-  async getInputSettings(inputName?: string, inputUuid?: string): Promise<{ inputSettings: Record<string, any>; inputKind: string }> {
+  async getInputSettings(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputSettings', { inputName, inputUuid });
   }
 
-  async setInputSettings(
-    inputSettings: Record<string, any>,
-    inputName?: string,
-    inputUuid?: string,
-    overlay?: boolean,
-  ): Promise<void> {
-    await this.call('SetInputSettings', { inputName, inputUuid, inputSettings, overlay });
+  async setInputSettings(inputSettings: Record<string, any>, inputName?: string, inputUuid?: string, overlay?: boolean): Promise<void> {
+    await this.call('SetInputSettings', {
+      inputName,
+      inputUuid,
+      inputSettings,
+      overlay,
+    });
   }
 
-  async getInputMute(inputName: string): Promise<{ inputMuted: boolean }> {
+  async getInputMute(inputName: string): Promise<Record<string, any>> {
     return this.call('GetInputMute', { inputName });
   }
 
-  async setInputMute(
-    inputMuted: boolean,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
+  async setInputMute(inputMuted: boolean, inputName?: string, inputUuid?: string): Promise<void> {
     await this.call('SetInputMute', { inputName, inputUuid, inputMuted });
   }
 
-  async toggleInputMute(inputName?: string, inputUuid?: string): Promise<{ inputMuted: boolean }> {
+  async toggleInputMute(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('ToggleInputMute', { inputName, inputUuid });
   }
 
-  async getInputVolume(inputName?: string, inputUuid?: string): Promise<{ inputVolumeMul: number; inputVolumeDb: number }> {
+  async getInputVolume(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputVolume', { inputName, inputUuid });
   }
 
-  async setInputVolume(
-    inputVolume: number,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('SetInputVolume', { inputName, inputUuid, inputVolume });
-  }
-
-  async getInputDeinterlaceMode(inputName?: string, inputUuid?: string): Promise<{ deinterlaceMode: string }> {
+  async getInputDeinterlaceMode(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputDeinterlaceMode', { inputName, inputUuid });
   }
 
-  async setInputDeinterlaceMode(
-    deinterlaceMode: string,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('SetInputDeinterlaceMode', { inputName, inputUuid, deinterlaceMode });
+  async setInputDeinterlaceMode(deinterlaceMode: string, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputDeinterlaceMode', {
+      inputName,
+      inputUuid,
+      inputDeinterlaceMode: deinterlaceMode,
+    });
   }
 
-  async getInputDeinterlaceFieldOrder(inputName?: string, inputUuid?: string): Promise<{ deinterlaceFieldOrder: string }> {
+  async getInputDeinterlaceFieldOrder(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputDeinterlaceFieldOrder', { inputName, inputUuid });
   }
 
-  async setInputDeinterlaceFieldOrder(
-    deinterlaceFieldOrder: string,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('SetInputDeinterlaceFieldOrder', { inputName, inputUuid, deinterlaceFieldOrder });
+  async setInputDeinterlaceFieldOrder(deinterlaceFieldOrder: string, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputDeinterlaceFieldOrder', {
+      inputName,
+      inputUuid,
+      inputDeinterlaceFieldOrder: deinterlaceFieldOrder,
+    });
   }
 
-  async getInputAudioBalance(inputName?: string, inputUuid?: string): Promise<{ inputAudioBalance: number }> {
+  async setInputVolume(inputVolume: number, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputVolume', { inputName, inputUuid, inputVolume });
+  }
+
+  async getInputAudioBalance(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputAudioBalance', { inputName, inputUuid });
   }
 
-  async setInputAudioBalance(
-    inputAudioBalance: number,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('SetInputAudioBalance', { inputName, inputUuid, inputAudioBalance });
+  async setInputAudioBalance(inputAudioBalance: number, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputAudioBalance', {
+      inputName,
+      inputUuid,
+      inputAudioBalance,
+    });
   }
 
-  async getInputAudioSyncOffset(inputName?: string, inputUuid?: string): Promise<{ inputAudioSyncOffset: number }> {
+  async getInputAudioSyncOffset(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputAudioSyncOffset', { inputName, inputUuid });
   }
 
-  async setInputAudioSyncOffset(
-    inputAudioSyncOffset: number,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('SetInputAudioSyncOffset', { inputName, inputUuid, inputAudioSyncOffset });
+  async setInputAudioSyncOffset(inputAudioSyncOffset: number, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputAudioSyncOffset', {
+      inputName,
+      inputUuid,
+      inputAudioSyncOffset,
+    });
   }
 
-  async getInputAudioMonitorType(inputName?: string, inputUuid?: string): Promise<{ monitorType: string }> {
+  async getInputAudioMonitorType(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputAudioMonitorType', { inputName, inputUuid });
   }
 
-  async setInputAudioMonitorType(
-    monitorType: string,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('SetInputAudioMonitorType', { inputName, inputUuid, monitorType });
+  async setInputAudioMonitorType(monitorType: string, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputAudioMonitorType', {
+      inputName,
+      inputUuid,
+      monitorType,
+    });
   }
 
-  async getInputAudioTracks(inputName?: string, inputUuid?: string): Promise<{ inputAudioTracks: number }> {
+  async getInputAudioMonitorEnabled(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetInputAudioMonitorEnabled', { inputName, inputUuid });
+  }
+
+  async setInputAudioMonitorEnabled(monitorEnabled: boolean, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputAudioMonitorEnabled', {
+      inputName,
+      inputUuid,
+      monitorEnabled,
+    });
+  }
+
+  async getInputAudioTracks(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetInputAudioTracks', { inputName, inputUuid });
   }
 
-  async setInputAudioTracks(
-    inputAudioTracks: number,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('SetInputAudioTracks', { inputName, inputUuid, inputAudioTracks });
+  async setInputAudioTracks(inputAudioTracks: number, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('SetInputAudioTracks', {
+      inputName,
+      inputUuid,
+      inputAudioTracks,
+    });
   }
 
-  async getInputPropertiesListPropertyItems(
-    propertyName: string,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<{ propertyItems: any[] }> {
-    return this.call('GetInputPropertiesListPropertyItems', { inputName, inputUuid, propertyName });
+  async getInputPropertiesListPropertyItems(propertyName: string, inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetInputPropertiesListPropertyItems', {
+      inputName,
+      inputUuid,
+      propertyName,
+    });
   }
 
-  async pressInputPropertiesButton(
-    propertyName: string,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('PressInputPropertiesButton', { inputName, inputUuid, propertyName });
+  async pressInputPropertiesButton(propertyName: string, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('PressInputPropertiesButton', {
+      inputName,
+      inputUuid,
+      propertyName,
+    });
   }
+
 }
 
-// ── Media Inputs ──────────────────────────────────────────────────────────
+// ── MediaInputs ─────────────────────────────────────────────────────────────
 
 export class MediaInputsApi extends BaseApi {
-  async getMediaInputStatus(inputName?: string, inputUuid?: string): Promise<{
-    mediaState: string;
-    mediaDuration: number;
-    mediaCursor: number;
-    loopMode: boolean;
-  }> {
+  async getMediaInputStatus(inputName?: string, inputUuid?: string): Promise<Record<string, any>> {
     return this.call('GetMediaInputStatus', { inputName, inputUuid });
   }
 
-  async setMediaInputCursor(
-    mediaCursor: number,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
+  async setMediaInputCursor(mediaCursor: number, inputName?: string, inputUuid?: string): Promise<void> {
     await this.call('SetMediaInputCursor', { inputName, inputUuid, mediaCursor });
   }
 
-  async offsetMediaInputCursor(
-    mediaCursorOffset: number,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
-    await this.call('OffsetMediaInputCursor', { inputName, inputUuid, mediaCursorOffset });
+  async offsetMediaInputCursor(mediaCursorOffset: number, inputName?: string, inputUuid?: string): Promise<void> {
+    await this.call('OffsetMediaInputCursor', {
+      inputName,
+      inputUuid,
+      mediaCursorOffset,
+    });
   }
 
-  async triggerMediaInputAction(
-    mediaAction: string,
-    inputName?: string,
-    inputUuid?: string,
-  ): Promise<void> {
+  async triggerMediaInputAction(mediaAction: string, inputName?: string, inputUuid?: string): Promise<void> {
     await this.call('TriggerMediaInputAction', { inputName, inputUuid, mediaAction });
   }
+
 }
 
-// ── Outputs ───────────────────────────────────────────────────────────────
+// ── Outputs ─────────────────────────────────────────────────────────────────
 
 export class OutputsApi extends BaseApi {
-  async getVirtualCamStatus(): Promise<{ outputActive: boolean }> {
+  async getVirtualCamStatus(): Promise<Record<string, any>> {
     return this.call('GetVirtualCamStatus');
   }
 
-  async toggleVirtualCam(): Promise<{ outputActive: boolean }> {
+  async toggleVirtualCam(): Promise<Record<string, any>> {
     return this.call('ToggleVirtualCam');
   }
 
@@ -504,11 +450,11 @@ export class OutputsApi extends BaseApi {
     await this.call('StopVirtualCam');
   }
 
-  async getReplayBufferStatus(): Promise<{ outputActive: boolean }> {
+  async getReplayBufferStatus(): Promise<Record<string, any>> {
     return this.call('GetReplayBufferStatus');
   }
 
-  async toggleReplayBuffer(): Promise<{ outputActive: boolean }> {
+  async toggleReplayBuffer(): Promise<Record<string, any>> {
     return this.call('ToggleReplayBuffer');
   }
 
@@ -524,15 +470,11 @@ export class OutputsApi extends BaseApi {
     await this.call('SaveReplayBuffer');
   }
 
-  async getOutputList(): Promise<{ outputs: any[] }> {
-    return this.call('GetOutputList');
+  async getLastReplayBufferReplay(): Promise<Record<string, any>> {
+    return this.call('GetLastReplayBufferReplay');
   }
 
-  async getOutputStatus(outputName: string): Promise<Record<string, any>> {
-    return this.call('GetOutputStatus', { outputName });
-  }
-
-  async toggleOutput(outputName: string): Promise<{ outputActive: boolean }> {
+  async toggleOutput(outputName: string): Promise<Record<string, any>> {
     return this.call('ToggleOutput', { outputName });
   }
 
@@ -544,28 +486,28 @@ export class OutputsApi extends BaseApi {
     await this.call('StopOutput', { outputName });
   }
 
-  async getOutputSettings(outputName: string): Promise<{ outputSettings: Record<string, any> }> {
+  async getOutputList(): Promise<Record<string, any>> {
+    return this.call('GetOutputList');
+  }
+
+  async getOutputStatus(outputName: string): Promise<Record<string, any>> {
+    return this.call('GetOutputStatus', { outputName });
+  }
+
+  async getOutputSettings(outputName: string): Promise<Record<string, any>> {
     return this.call('GetOutputSettings', { outputName });
   }
 
-  async setOutputSettings(
-    outputName: string,
-    outputSettings: Record<string, any>,
-  ): Promise<void> {
+  async setOutputSettings(outputName: string, outputSettings: Record<string, any>): Promise<void> {
     await this.call('SetOutputSettings', { outputName, outputSettings });
   }
+
 }
 
-// ── Record ────────────────────────────────────────────────────────────────
+// ── Record ──────────────────────────────────────────────────────────────────
 
 export class RecordApi extends BaseApi {
-  async getRecordStatus(): Promise<{
-    outputActive: boolean;
-    outputPaused: boolean;
-    outputTimecode: string;
-    outputDuration: number;
-    outputBytes: number;
-  }> {
+  async getRecordStatus(): Promise<Record<string, any>> {
     return this.call('GetRecordStatus');
   }
 
@@ -577,8 +519,12 @@ export class RecordApi extends BaseApi {
     await this.call('StartRecord');
   }
 
-  async stopRecord(): Promise<{ outputPath: string }> {
+  async stopRecord(): Promise<Record<string, any>> {
     return this.call('StopRecord');
+  }
+
+  async toggleRecordPause(): Promise<void> {
+    await this.call('ToggleRecordPause');
   }
 
   async pauseRecord(): Promise<void> {
@@ -589,276 +535,309 @@ export class RecordApi extends BaseApi {
     await this.call('ResumeRecord');
   }
 
-  async toggleRecordPause(): Promise<void> {
-    await this.call('ToggleRecordPause');
-  }
-
   async splitRecordFile(): Promise<void> {
     await this.call('SplitRecordFile');
   }
 
   async createRecordChapter(chapterName?: string): Promise<void> {
-    await this.call('CreateRecordChapter', chapterName ? { chapterName } : undefined);
+    await this.call('CreateRecordChapter', { chapterName });
   }
+
 }
 
-// ── Scenes ────────────────────────────────────────────────────────────────
+// ── SceneItems ──────────────────────────────────────────────────────────────
 
-export class ScenesApi extends BaseApi {
-  async getSceneList(): Promise<{
-    currentProgramSceneName: string;
-    scenes: { sceneName: string; sceneIndex: number }[];
-  }> {
-    return this.call('GetSceneList');
+export class SceneItemsApi extends BaseApi {
+  async getSceneItemList(sceneName: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemList', { sceneName, sceneUuid, canvasUuid });
   }
 
-  async getGroupList(): Promise<{ groups: string[] }> {
+  async getGroupSceneItemList(sceneName: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetGroupSceneItemList', { sceneName, sceneUuid, canvasUuid });
+  }
+
+  async getSceneItemId(sourceName: string, sceneName?: string, sceneUuid?: string, canvasUuid?: string, searchOffset?: number): Promise<Record<string, any>> {
+    return this.call('GetSceneItemId', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sourceName,
+      searchOffset,
+    });
+  }
+
+  async getSceneItemEnabled(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemEnabled', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async setSceneItemEnabled(sceneItemEnableStateChanged: Record<string, any>, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSceneItemEnabled', {
+      ...sceneItemEnableStateChanged,
+      sceneUuid,
+      canvasUuid,
+    });
+  }
+
+  async getSceneItemLocked(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemLocked', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async setSceneItemLocked(sceneItemId: number, sceneItemLocked: boolean, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSceneItemLocked', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+      sceneItemLocked,
+    });
+  }
+
+  async getSceneItemIndex(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemIndex', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async setSceneItemIndex(sceneItemId: number, sceneItemIndex: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSceneItemIndex', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+      sceneItemIndex,
+    });
+  }
+
+  async getSceneItemTransform(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemTransform', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async setSceneItemTransform(sceneItemId: number, sceneItemTransform: Record<string, any>, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSceneItemTransform', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+      sceneItemTransform,
+    });
+  }
+
+  async createSceneItem(sceneName?: string, sceneUuid?: string, canvasUuid?: string, sourceName?: string, sourceUuid?: string, sceneItemEnabled?: boolean): Promise<Record<string, any>> {
+    return this.call('CreateSceneItem', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sourceName,
+      sourceUuid,
+      sceneItemEnabled,
+    });
+  }
+
+  async removeSceneItem(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('RemoveSceneItem', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async duplicateSceneItem(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string, destinationSceneName?: string, destinationSceneUuid?: string): Promise<Record<string, any>> {
+    return this.call('DuplicateSceneItem', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+      destinationSceneName,
+      destinationSceneUuid,
+    });
+  }
+
+  async getSceneItemBlendMode(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemBlendMode', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async setSceneItemBlendMode(sceneItemId: number, sceneItemBlendMode: string, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSceneItemBlendMode', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+      sceneItemBlendMode,
+    });
+  }
+
+  async getSceneItemBlendMethod(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemBlendMethod', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async setSceneItemBlendMethod(sceneItemId: number, sceneItemBlendMethod: string, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSceneItemBlendMethod', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+      sceneItemBlendMethod,
+    });
+  }
+
+  async getSceneItemSource(sceneItemId: number, sceneName?: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemSource', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      sceneItemId,
+    });
+  }
+
+  async getSceneItemPrivateSettings(sceneItemId: number, sceneName?: string, sceneUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneItemPrivateSettings', {
+      sceneName,
+      sceneUuid,
+      sceneItemId,
+    });
+  }
+
+  async setSceneItemPrivateSettings(sceneItemId: number, sceneItemSettings: Record<string, any>, sceneName?: string, sceneUuid?: string): Promise<void> {
+    await this.call('SetSceneItemPrivateSettings', {
+      sceneName,
+      sceneUuid,
+      sceneItemId,
+      sceneItemSettings,
+    });
+  }
+
+}
+
+// ── Scenes ──────────────────────────────────────────────────────────────────
+
+export class ScenesApi extends BaseApi {
+  async getSceneList(canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneList', { canvasUuid });
+  }
+
+  async getGroupList(): Promise<Record<string, any>> {
     return this.call('GetGroupList');
   }
 
-  async getCurrentProgramScene(): Promise<{ currentProgramSceneName: string }> {
+  async getCurrentProgramScene(): Promise<Record<string, any>> {
     return this.call('GetCurrentProgramScene');
   }
 
-  async setCurrentProgramScene(sceneName: string): Promise<void> {
-    await this.call('SetCurrentProgramScene', { sceneName });
+  async setCurrentProgramScene(sceneName: string, sceneUuid?: string): Promise<void> {
+    await this.call('SetCurrentProgramScene', { sceneName, sceneUuid });
   }
 
-  async getCurrentPreviewScene(): Promise<{ currentPreviewSceneName: string }> {
+  async getCurrentPreviewScene(): Promise<Record<string, any>> {
     return this.call('GetCurrentPreviewScene');
   }
 
-  async setCurrentPreviewScene(sceneName: string): Promise<void> {
-    await this.call('SetCurrentPreviewScene', { sceneName });
+  async setCurrentPreviewScene(sceneName: string, sceneUuid?: string): Promise<void> {
+    await this.call('SetCurrentPreviewScene', { sceneName, sceneUuid });
   }
 
-  async createScene(sceneName: string): Promise<void> {
-    await this.call('CreateScene', { sceneName });
+  async createScene(sceneName: string, canvasUuid?: string): Promise<void> {
+    await this.call('CreateScene', { sceneName, canvasUuid });
   }
 
-  async removeScene(sceneName: string): Promise<void> {
-    await this.call('RemoveScene', { sceneName });
+  async removeScene(sceneName: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('RemoveScene', { sceneName, sceneUuid, canvasUuid });
   }
 
-  async setSceneName(sceneName: string, newSceneName: string): Promise<void> {
-    await this.call('SetSceneName', { sceneName, newSceneName });
+  async setSceneName(sceneName: string, newSceneName: string, sceneUuid?: string, canvasUuid?: string): Promise<void> {
+    await this.call('SetSceneName', {
+      sceneName,
+      sceneUuid,
+      newSceneName,
+      canvasUuid,
+    });
   }
 
-  async getSceneSceneTransitionOverride(sceneName: string): Promise<{
-    transitionName?: string;
-    transitionDuration?: number;
-  }> {
-    return this.call('GetSceneSceneTransitionOverride', { sceneName });
+  async getSceneSceneTransitionOverride(sceneName: string, sceneUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSceneSceneTransitionOverride', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+    });
   }
 
-  async setSceneSceneTransitionOverride(
-    sceneName: string,
-    params?: { transitionName?: string; transitionDuration?: number },
-  ): Promise<void> {
-    await this.call('SetSceneSceneTransitionOverride', { sceneName, ...params });
+  async setSceneSceneTransitionOverride(sceneName: string, sceneUuid?: string, canvasUuid?: string, transitionName?: string, transitionDuration?: number): Promise<void> {
+    await this.call('SetSceneSceneTransitionOverride', {
+      sceneName,
+      sceneUuid,
+      canvasUuid,
+      transitionName,
+      transitionDuration,
+    });
   }
+
 }
 
-// ── Scene Items ───────────────────────────────────────────────────────────
-
-export class SceneItemsApi extends BaseApi {
-  async getSceneItemList(sceneName: string): Promise<{ sceneItems: any[] }> {
-    return this.call('GetSceneItemList', { sceneName });
-  }
-
-  async getGroupSceneItemList(sceneName: string): Promise<{ sceneItems: any[] }> {
-    return this.call('GetGroupSceneItemList', { sceneName });
-  }
-
-  async getSceneItemId(params: {
-    sceneName: string;
-    sourceName: string;
-    searchOffset?: number;
-  }): Promise<{ sceneItemId: number }> {
-    return this.call('GetSceneItemId', params);
-  }
-
-  async getSceneItemEnabled(
-    sceneName: string,
-    sceneItemId: number,
-  ): Promise<{ sceneItemEnabled: boolean }> {
-    return this.call('GetSceneItemEnabled', { sceneName, sceneItemId });
-  }
-
-  async setSceneItemEnabled(
-    sceneName: string,
-    sceneItemId: number,
-    sceneItemEnabled: boolean,
-  ): Promise<void> {
-    await this.call('SetSceneItemEnabled', { sceneName, sceneItemId, sceneItemEnabled });
-  }
-
-  async getSceneItemLocked(
-    sceneName: string,
-    sceneItemId: number,
-  ): Promise<{ sceneItemLocked: boolean }> {
-    return this.call('GetSceneItemLocked', { sceneName, sceneItemId });
-  }
-
-  async setSceneItemLocked(
-    sceneName: string,
-    sceneItemId: number,
-    sceneItemLocked: boolean,
-  ): Promise<void> {
-    await this.call('SetSceneItemLocked', { sceneName, sceneItemId, sceneItemLocked });
-  }
-
-  async getSceneItemIndex(
-    sceneName: string,
-    sceneItemId: number,
-  ): Promise<{ sceneItemIndex: number }> {
-    return this.call('GetSceneItemIndex', { sceneName, sceneItemId });
-  }
-
-  async setSceneItemIndex(
-    sceneName: string,
-    sceneItemId: number,
-    sceneItemIndex: number,
-  ): Promise<void> {
-    await this.call('SetSceneItemIndex', { sceneName, sceneItemId, sceneItemIndex });
-  }
-
-  async getSceneItemTransform(
-    sceneName: string,
-    sceneItemId: number,
-  ): Promise<{ sceneItemTransform: Record<string, any> }> {
-    return this.call('GetSceneItemTransform', { sceneName, sceneItemId });
-  }
-
-  async setSceneItemTransform(
-    sceneName: string,
-    sceneItemId: number,
-    sceneItemTransform: Record<string, any>,
-  ): Promise<void> {
-    await this.call('SetSceneItemTransform', { sceneName, sceneItemId, sceneItemTransform });
-  }
-
-  async createSceneItem(params: {
-    sceneName: string;
-    sourceName: string;
-    sceneItemEnabled?: boolean;
-  }): Promise<{ sceneItemId: number }> {
-    return this.call('CreateSceneItem', params);
-  }
-
-  async removeSceneItem(sceneName: string, sceneItemId: number): Promise<void> {
-    await this.call('RemoveSceneItem', { sceneName, sceneItemId });
-  }
-
-  async duplicateSceneItem(params: {
-    sceneName: string;
-    sceneItemId: number;
-    destinationSceneName?: string;
-  }): Promise<{ sceneItemId: number }> {
-    return this.call('DuplicateSceneItem', params);
-  }
-
-  async getSceneItemBlendMode(
-    sceneName: string,
-    sceneItemId: number,
-  ): Promise<{ sceneItemBlendMode: string }> {
-    return this.call('GetSceneItemBlendMode', { sceneName, sceneItemId });
-  }
-
-  async setSceneItemBlendMode(
-    sceneName: string,
-    sceneItemId: number,
-    sceneItemBlendMode: string,
-  ): Promise<void> {
-    await this.call('SetSceneItemBlendMode', { sceneName, sceneItemId, sceneItemBlendMode });
-  }
-
-  async getSceneItemSource(params: {
-    sceneName?: string;
-    sceneUuid?: string;
-    sceneItemId: number;
-  }): Promise<Record<string, any>> {
-    return this.call('GetSceneItemSource', params);
-  }
-
-  async getSceneItemPrivateSettings(params: {
-    sceneName?: string;
-    sceneUuid?: string;
-    sceneItemId: number;
-  }): Promise<Record<string, any>> {
-    return this.call('GetSceneItemPrivateSettings', params);
-  }
-
-  async setSceneItemPrivateSettings(params: {
-    sceneName?: string;
-    sceneUuid?: string;
-    sceneItemId: number;
-    sceneItemSettings: Record<string, any>;
-  }): Promise<void> {
-    await this.call('SetSceneItemPrivateSettings', params);
-  }
-}
-
-// ── Sources ───────────────────────────────────────────────────────────────
+// ── Sources ─────────────────────────────────────────────────────────────────
 
 export class SourcesApi extends BaseApi {
-  async getSourceActive(sourceName: string): Promise<{
-    videoShowing: boolean;
-  }> {
-    return this.call('GetSourceActive', { sourceName });
+  async getSourceActive(sourceName: string, sourceUuid?: string, canvasUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSourceActive', { sourceName, sourceUuid, canvasUuid });
   }
 
-  async getSourceScreenshot(params: {
-    sourceName: string;
-    imageFormat: string;
-    imageWidth?: number;
-    imageHeight?: number;
-    imageCompressionQuality?: number;
-  }): Promise<{ imageData: string }> {
-    return this.call('GetSourceScreenshot', params);
+  async getSourceScreenshot(sourceScreenshot: Record<string, any>): Promise<Record<string, any>> {
+    return this.call('GetSourceScreenshot', sourceScreenshot);
   }
 
-  async saveSourceScreenshot(params: {
-    sourceName: string;
-    imageFormat: string;
-    imageFilePath: string;
-    imageWidth?: number;
-    imageHeight?: number;
-    imageCompressionQuality?: number;
-  }): Promise<void> {
-    await this.call('SaveSourceScreenshot', params);
+  async saveSourceScreenshot(sourceScreenshot: Record<string, any>): Promise<Record<string, any>> {
+    return this.call('SaveSourceScreenshot', sourceScreenshot);
   }
 
-  async getSourcePrivateSettings(params: {
-    sourceName?: string;
-    sourceUuid?: string;
-  }): Promise<Record<string, any>> {
-    return this.call('GetSourcePrivateSettings', params);
+  async getSourcePrivateSettings(sourceName?: string, sourceUuid?: string): Promise<Record<string, any>> {
+    return this.call('GetSourcePrivateSettings', { sourceName, sourceUuid });
   }
 
-  async setSourcePrivateSettings(params: {
-    sourceName?: string;
-    sourceUuid?: string;
-    sourceSettings: Record<string, any>;
-  }): Promise<void> {
-    await this.call('SetSourcePrivateSettings', params);
+  async setSourcePrivateSettings(sourceSettings: Record<string, any>, sourceName?: string, sourceUuid?: string): Promise<void> {
+    await this.call('SetSourcePrivateSettings', {
+      sourceName,
+      sourceUuid,
+      sourceSettings,
+    });
   }
+
 }
 
-// ── Stream ────────────────────────────────────────────────────────────────
+// ── Stream ──────────────────────────────────────────────────────────────────
 
 export class StreamApi extends BaseApi {
-  async getStreamStatus(): Promise<{
-    outputActive: boolean;
-    outputReconnecting: boolean;
-    outputTimecode: string;
-    outputDuration: number;
-    outputBytes: number;
-  }> {
+  async getStreamStatus(): Promise<Record<string, any>> {
     return this.call('GetStreamStatus');
   }
 
-  async toggleStream(): Promise<{ outputActive: boolean }> {
+  async toggleStream(): Promise<Record<string, any>> {
     return this.call('ToggleStream');
   }
 
@@ -873,9 +852,10 @@ export class StreamApi extends BaseApi {
   async sendStreamCaption(captionText: string): Promise<void> {
     await this.call('SendStreamCaption', { captionText });
   }
+
 }
 
-// ── Transitions ───────────────────────────────────────────────────────────
+// ── Transitions ─────────────────────────────────────────────────────────────
 
 export class TransitionsApi extends BaseApi {
   async setCurrentSceneTransition(transitionName: string): Promise<void> {
@@ -890,14 +870,11 @@ export class TransitionsApi extends BaseApi {
     await this.call('TriggerStudioModeTransition');
   }
 
-  async getTransitionKindList(): Promise<{ transitionKinds: string[] }> {
+  async getTransitionKindList(): Promise<Record<string, any>> {
     return this.call('GetTransitionKindList');
   }
 
-  async getSceneTransitionList(): Promise<{
-    currentSceneTransitionName: string;
-    transitions: any[];
-  }> {
+  async getSceneTransitionList(): Promise<Record<string, any>> {
     return this.call('GetSceneTransitionList');
   }
 
@@ -905,26 +882,27 @@ export class TransitionsApi extends BaseApi {
     return this.call('GetCurrentSceneTransition');
   }
 
-  async setCurrentSceneTransitionSettings(
-    transitionSettings: Record<string, any>,
-    overlay?: boolean,
-  ): Promise<void> {
-    await this.call('SetCurrentSceneTransitionSettings', { transitionSettings, overlay });
+  async setCurrentSceneTransitionSettings(transitionSettings: Record<string, any>, overlay?: boolean): Promise<void> {
+    await this.call('SetCurrentSceneTransitionSettings', {
+      transitionSettings,
+      overlay,
+    });
   }
 
-  async getCurrentSceneTransitionCursor(): Promise<{ transitionCursor: number }> {
+  async getCurrentSceneTransitionCursor(): Promise<Record<string, any>> {
     return this.call('GetCurrentSceneTransitionCursor');
   }
 
   async setTBarPosition(position: number, release?: boolean): Promise<void> {
     await this.call('SetTBarPosition', { position, release });
   }
+
 }
 
-// ── Ui ────────────────────────────────────────────────────────────────────
+// ── Ui ──────────────────────────────────────────────────────────────────────
 
 export class UiApi extends BaseApi {
-  async getStudioModeEnabled(): Promise<{ studioModeEnabled: boolean }> {
+  async getStudioModeEnabled(): Promise<Record<string, any>> {
     return this.call('GetStudioModeEnabled');
   }
 
@@ -944,23 +922,27 @@ export class UiApi extends BaseApi {
     await this.call('OpenInputInteractDialog', { inputName });
   }
 
-  async getMonitorList(): Promise<{ monitors: any[] }> {
+  async getMonitorList(): Promise<Record<string, any>> {
     return this.call('GetMonitorList');
   }
 
-  async openVideoMixProjector(params: {
-    videoMixType: string;
-    monitorIndex?: number;
-    projectorGeometry?: string;
-  }): Promise<void> {
-    await this.call('OpenVideoMixProjector', params);
+  async openVideoMixProjector(videoMixType: string, monitorIndex: number = -1, projectorGeometry?: string): Promise<void> {
+    await this.call('OpenVideoMixProjector', {
+      videoMixType,
+      monitorIndex,
+      projectorGeometry,
+    });
   }
 
-  async openSourceProjector(params: {
-    sourceName: string;
-    monitorIndex?: number;
-    projectorGeometry?: string;
-  }): Promise<void> {
-    await this.call('OpenSourceProjector', params);
+  async openSourceProjector(sourceName: string, sourceUuid?: string, canvasUuid?: string, monitorIndex: number = -1, projectorGeometry?: string): Promise<void> {
+    await this.call('OpenSourceProjector', {
+      sourceName,
+      sourceUuid,
+      canvasUuid,
+      monitorIndex,
+      projectorGeometry,
+    });
   }
+
 }
+

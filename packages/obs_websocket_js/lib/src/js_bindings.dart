@@ -19,7 +19,7 @@ external JSObject get _globalThis;
 void install() {
   final ns = JSObject();
   ns.setProperty('connect'.toJS, _connect.toJS);
-  ns.setProperty('version'.toJS, '5.7.5'.toJS);
+  ns.setProperty('version'.toJS, '5.7.6'.toJS);
   _globalThis.setProperty('ObsWebSocketJs'.toJS, ns);
 }
 

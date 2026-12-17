@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.7.6
+
+* **OBS WebSocket 5.7.6 protocol coverage**
+  * Added `GetInputAudioMonitorEnabled` / `SetInputAudioMonitorEnabled` requests and `InputAudioMonitorEnabledResponse` *(documented on obs-websocket `master` as `Added in v5.8.0`, ahead of the 5.7.6 release)*
+  * Added `GetSceneItemBlendMethod` / `SetSceneItemBlendMethod` requests and `SceneItemBlendMethodResponse` *(documented on obs-websocket `master` as `Added in v5.8.0`, ahead of the 5.7.6 release)*
+  * `GetInputAudioMonitorType` / `SetInputAudioMonitorType` and `GetSceneItemBlendMode` / `SetSceneItemBlendMode` are documented as deprecated by the protocol
+* **Bug fixes**
+  * Corrected `RequestStatusCode` values: `outputNotPaused` (503), `outputDisabled` (504), `studioModeActive` (505), `invalidInputKind` (605, previously 608)
+  * Deinterlace requests and responses now use the protocol field names `inputDeinterlaceMode` and `inputDeinterlaceFieldOrder`
+  * `ObsDeinterlaceMode.yadif2x` code is now `OBS_DEINTERLACE_MODE_YADIF_2X`
+* **New enums and typed responses**
+  * Added `WebSocketCloseCode` enum (13 close codes)
+  * Added `ObsOutputState` enum; `outputState` in `StreamStateChanged`, `RecordStateChanged`, `ReplayBufferStateChanged` and `VirtualcamStateChanged` is now typed as `ObsOutputState`
+  * `getSceneTransitionList()` returns `SceneTransitionListResponse` with `currentSceneTransitionName`, `currentSceneTransitionUuid`, `currentSceneTransitionKind` and `SceneTransition` items (including `transitionFixed` / `transitionConfigurable`)
+  * `getCurrentSceneTransition()` returns `CurrentSceneTransitionResponse` (including `transitionFixed`, `transitionConfigurable`, `transitionUuid`, `transitionKind`, `transitionDuration`, `transitionSettings`)
+* **Documentation**
+  * Marked `Get/SetSceneItemPrivateSettings` and `Get/SetSourcePrivateSettings` as undocumented obs-websocket requests not listed in protocol.md
+
 ## 5.7.0+8
 
 * **Maintenance**

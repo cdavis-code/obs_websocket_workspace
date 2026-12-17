@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:json_annotation/json_annotation.dart';
+import 'package:obs_websocket/src/enum/obs_output_state.dart';
 
 import '../base_event.dart';
 
@@ -13,7 +14,8 @@ class RecordStateChanged implements BaseEvent {
   final bool outputActive;
 
   /// The specific state of the output
-  final String outputState;
+  @JsonKey(unknownEnumValue: ObsOutputState.unknown)
+  final ObsOutputState outputState;
 
   /// File name for the saved recording, if record stopped. null otherwise
   final String outputPath;
