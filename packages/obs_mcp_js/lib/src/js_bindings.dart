@@ -14,6 +14,11 @@ import 'package:stream_channel/stream_channel.dart';
 
 import 'node_interop.dart';
 import 'obs_mcp_server_js.dart' as obs_mcp_server;
+import 'obs_mcp_server_js.mcp.dart';
+
+/// The live MCP server. Held in a top-level field so it is never collected
+/// while stdin is open.
+MCPServerWithToolsJs? _server;
 
 // ---------------------------------------------------------------------------
 // Debug logging helpers
@@ -42,10 +47,12 @@ Future<void> startServer() async {
   _debugLog('startServer() called');
 
   // Create the MCP stdio channel FIRST so we can respond to initialize
-  _createStdioChannel();
+  final channel = _createStdioChannel();
   _debugLog('stdio channel created');
 
-  // Create and run the MCP server
+  // Constructing the server registers the JSON-RPC handlers and starts
+  // listening on the channel; without this nothing ever answers `initialize`.
+  _server = MCPServerWithToolsJs(channel);
   _debugLog('MCPServerWithToolsJs created');
 
   // Note: SIGINT/SIGTERM are handled in bin/obs-mcp-server.js (the JS entry
@@ -65,7 +72,10 @@ Future<void> startServer() async {
   // Don't await server.done - it blocks the event loop!
   // The server will stay alive as long as stdin is open.
   // When stdin closes, the server will shut down automatically.
-  _debugLog('Server started, waiting for stdin to close...');
+  _debugLog(
+    'Server started (${_server!.implementation.name} '
+    '${_server!.implementation.version}), waiting for stdin to close...',
+  );
 }
 
 /// Creates a [StreamChannel<String>] that communicates over Node.js
