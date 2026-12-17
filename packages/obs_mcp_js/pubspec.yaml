@@ -12,5 +12,5 @@ dependencies:
   dart_mcp: ^0.5.1
   stream_channel: ^2.1.4
   web_socket_channel: ^3.0.2
-  web: ^1.1.0
+  web: ^1.1.2
   loggy: ^2.0.3
