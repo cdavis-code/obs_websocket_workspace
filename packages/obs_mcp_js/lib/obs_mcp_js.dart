@@ -10,6 +10,7 @@ Future<void> main() async {
   // MCP transport down with it.
   await runZonedGuarded(
     startServer,
-    (error, stack) => logError('[obs-mcp-js] Uncaught async error: $error\n$stack'),
+    (error, stack) =>
+        logError('[obs-mcp-js] Uncaught async error: $error\n$stack'),
   );
 }

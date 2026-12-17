@@ -30,7 +30,8 @@ void main(List<String> args) async {
 
   for (final requestResponse in result.results) {
     print(
-        'Response type: ${requestResponse.requestType}, with status code: ${requestResponse.requestStatus.code}');
+      'Response type: ${requestResponse.requestType}, with status code: ${requestResponse.requestStatus.code}',
+    );
   }
 
   await obs.close();

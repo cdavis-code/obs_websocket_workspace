@@ -38,8 +38,9 @@ void main(List<String> args) async {
     print('scene list changed: \n$sceneListChanged');
   });
 
-  obs.addHandler<InputVolumeChanged>(
-      (InputVolumeChanged inputVolumeChanged) async {
+  obs.addHandler<InputVolumeChanged>((
+    InputVolumeChanged inputVolumeChanged,
+  ) async {
     print('''input volume changed: \n
     inputVolumeMul - ${inputVolumeChanged.inputVolumeMul}
     inputVolumeDb - ${inputVolumeChanged.inputVolumeDb} 
@@ -119,8 +120,9 @@ void main(List<String> args) async {
 
   final scenes = response?.responseData?['scenes'] as List<dynamic>?;
 
-  scenes?.forEach((dynamic scene) =>
-      print('${scene['sceneName']} - ${scene['sceneIndex']}'));
+  scenes?.forEach(
+    (dynamic scene) => print('${scene['sceneName']} - ${scene['sceneIndex']}'),
+  );
 
   // helper equivalent...
   // for (var scene in sceneListResponse.scenes) {
@@ -146,14 +148,15 @@ void main(List<String> args) async {
   //       'id: ${groupSceneItem.sceneItemId}, sourceName ${groupSceneItem.sourceName}');
   // }
 
-  final newSettings =
-      Map<String, dynamic>.from(response?.responseData as Map<String, dynamic>);
+  final newSettings = Map<String, dynamic>.from(
+    response?.responseData as Map<String, dynamic>,
+  );
 
   newSettings.addAll({
     'baseWidth': 1440,
     'baseHeight': 1080,
     'outputWidth': 1440,
-    'outputHeight': 1080
+    'outputHeight': 1080,
   });
 
   response = await obs.send('SetVideoSettings', newSettings);

@@ -21,20 +21,23 @@ void main(List<String> args) async {
     exit(1);
   }
 
-  await obs
-      .subscribe(EventSubscription.all | EventSubscription.inputVolumeMeters);
+  await obs.subscribe(
+    EventSubscription.all | EventSubscription.inputVolumeMeters,
+  );
 
   obs.addHandler<InputVolumeChanged>(
-      (InputVolumeChanged inputVolumeChanged) async =>
-          print('''Input audio volume changed: 
+    (InputVolumeChanged inputVolumeChanged) async =>
+        print('''Input audio volume changed: 
       inputName - ${inputVolumeChanged.inputName}
       inputUuid - ${inputVolumeChanged.inputUuid}
       inputVolumeMul - ${inputVolumeChanged.inputVolumeMul}
       inputVolumeDb - ${inputVolumeChanged.inputVolumeDb}
-    '''));
+    '''),
+  );
 
   obs.addHandler<InputVolumeMeters>(
-      (InputVolumeMeters inputVolumeMeters) async => print(inputVolumeMeters));
+    (InputVolumeMeters inputVolumeMeters) async => print(inputVolumeMeters),
+  );
 
   print('Listening for audio events... (Ctrl+C to exit)');
 }

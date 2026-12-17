@@ -23,23 +23,30 @@ void main(List<String> args) async {
     exit(1);
   }
 
-  await obs
-      .subscribe(EventSubscription.all | EventSubscription.inputVolumeMeters);
+  await obs.subscribe(
+    EventSubscription.all | EventSubscription.inputVolumeMeters,
+  );
 
-  obs.addHandler<SceneNameChanged>((SceneNameChanged sceneNameChanged) async =>
-      print('Scene name changed: \n$sceneNameChanged'));
+  obs.addHandler<SceneNameChanged>(
+    (SceneNameChanged sceneNameChanged) async =>
+        print('Scene name changed: \n$sceneNameChanged'),
+  );
 
-  obs.addHandler<SceneListChanged>((SceneListChanged sceneListChanged) async =>
-      print('Scene list changed: \n$sceneListChanged'));
+  obs.addHandler<SceneListChanged>(
+    (SceneListChanged sceneListChanged) async =>
+        print('Scene list changed: \n$sceneListChanged'),
+  );
 
   obs.addHandler<InputAudioBalanceChanged>(
-      (InputAudioBalanceChanged inputAudioBalanceChanged) async =>
-          print('''Input audio balance changed: 
+    (InputAudioBalanceChanged inputAudioBalanceChanged) async =>
+        print('''Input audio balance changed: 
     inputAudioBalance - ${inputAudioBalanceChanged.inputAudioBalance}
-    '''));
+    '''),
+  );
 
   obs.addHandler<InputVolumeMeters>(
-      (InputVolumeMeters inputVolumeMeters) async => print(inputVolumeMeters));
+    (InputVolumeMeters inputVolumeMeters) async => print(inputVolumeMeters),
+  );
 
   obs.addHandler<ExitStarted>((ExitStarted exitStarted) async {
     print('Exit started: \n$exitStarted');

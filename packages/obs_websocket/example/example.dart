@@ -41,20 +41,16 @@ void main(List<String> args) async {
   await obs.subscribe(EventSubscription.all);
 
   // Listen for scene changes
-  obs.addHandler<SceneNameChanged>(
-    (SceneNameChanged event) async {
-      print('Scene changed to: ${event.sceneName}');
-    },
-  );
+  obs.addHandler<SceneNameChanged>((SceneNameChanged event) async {
+    print('Scene changed to: ${event.sceneName}');
+  });
 
   // Listen for exit
-  obs.addHandler<ExitStarted>(
-    (ExitStarted event) async {
-      print('OBS is exiting...');
-      unawaited(obs.close());
-      exit(0);
-    },
-  );
+  obs.addHandler<ExitStarted>((ExitStarted event) async {
+    print('OBS is exiting...');
+    unawaited(obs.close());
+    exit(0);
+  });
 
   // Get version info
   final version = await obs.general.getVersion();

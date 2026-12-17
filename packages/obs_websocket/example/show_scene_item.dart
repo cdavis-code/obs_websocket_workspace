@@ -40,10 +40,12 @@ void main(List<String> args) async {
   );
 
   // this handler will only run when a SceneItemEnableStateChanged event is generated
-  obsWebSocket.addHandler<SceneItemEnableStateChanged>(
-      (SceneItemEnableStateChanged sceneItemEnableStateChanged) async {
+  obsWebSocket.addHandler<SceneItemEnableStateChanged>((
+    SceneItemEnableStateChanged sceneItemEnableStateChanged,
+  ) async {
     print(
-        'event: ${sceneItemEnableStateChanged.sceneName} ${sceneItemEnableStateChanged.sceneItemEnabled}');
+      'event: ${sceneItemEnableStateChanged.sceneName} ${sceneItemEnableStateChanged.sceneItemEnabled}',
+    );
 
     // make sure we have the correct sceneItem and that it's currently visible
     if (sceneItemEnableStateChanged.sceneName == currentScene &&
@@ -53,28 +55,32 @@ void main(List<String> args) async {
 
       // hide the sceneItem
       await obsWebSocket.sceneItems.setSceneItemEnabled(
-          SceneItemEnableStateChanged(
-              sceneName: currentScene,
-              sceneItemId: sceneItemId,
-              sceneItemEnabled: false));
+        SceneItemEnableStateChanged(
+          sceneName: currentScene,
+          sceneItemId: sceneItemId,
+          sceneItemEnabled: false,
+        ),
+      );
 
       // close the socket when complete
       await obsWebSocket.close();
     }
   });
 
-// get the current state of the sceneItem
+  // get the current state of the sceneItem
   final sceneItemEnabled = await obsWebSocket.sceneItems.getSceneItemEnabled(
     sceneName: currentScene,
     sceneItemId: sceneItemId,
   );
 
-// if the sceneItem is hidden, show it
+  // if the sceneItem is hidden, show it
   if (!sceneItemEnabled) {
     await obsWebSocket.sceneItems.setSceneItemEnabled(
-        SceneItemEnableStateChanged(
-            sceneName: currentScene,
-            sceneItemId: sceneItemId,
-            sceneItemEnabled: true));
+      SceneItemEnableStateChanged(
+        sceneName: currentScene,
+        sceneItemId: sceneItemId,
+        sceneItemEnabled: true,
+      ),
+    );
   }
 }
